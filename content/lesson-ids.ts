@@ -13,6 +13,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "mf-401",
     "mf-402",
     "mf-403",
+    "mf-901",
     "math_foundations-capstone"
   ],
   "python_programming": [
@@ -28,6 +29,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "py-401",
     "py-402",
     "py-403",
+    "py-901",
     "python_programming-capstone"
   ],
   "html_css_programming": [
@@ -42,6 +44,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "hc-303",
     "hc-401",
     "hc-402",
+    "hc-901",
     "html_css_programming-capstone"
   ],
   "js_programming": [
@@ -57,6 +60,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "js-401",
     "js-402",
     "js-403",
+    "js-901",
     "js_programming-capstone"
   ],
   "data_science": [
@@ -71,6 +75,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "ds-303",
     "ds-401",
     "ds-402",
+    "ds-901",
     "data_science-capstone"
   ],
   "machine_learning": [
@@ -86,6 +91,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "ml-401",
     "ml-402",
     "ml-403",
+    "ml-901",
     "machine_learning-capstone"
   ],
   "intro_ai": [
@@ -99,6 +105,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "ai-401",
     "ai-402",
     "ai-403",
+    "ai-901",
     "intro_ai-capstone"
   ],
   "scikit_learn": [
@@ -113,6 +120,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "sk-401",
     "sk-402",
     "sk-403",
+    "sk-901",
     "scikit_learn-capstone"
   ],
   "tensorflow": [
@@ -128,6 +136,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "tf-401",
     "tf-402",
     "tf-403",
+    "tf-901",
     "tensorflow-capstone"
   ]
 };

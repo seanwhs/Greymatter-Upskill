@@ -8,9 +8,10 @@ import { SUBJECT as machine_learning } from "./machine_learning";
 import { SUBJECT as intro_ai } from "./intro_ai";
 import { SUBJECT as scikit_learn } from "./scikit_learn";
 import { SUBJECT as tensorflow } from "./tensorflow";
+import { DEEP_DIVES } from "./deep-dives";
 
 /** The catalog — 9 courses, in display order (Foundations First at the front). */
-export const COURSES: Subject[] = [
+const BASE_COURSES: Subject[] = [
   math_foundations,
   python_programming,
   html_css_programming,
@@ -21,6 +22,14 @@ export const COURSES: Subject[] = [
   scikit_learn,
   tensorflow,
 ];
+
+/** Appends each course's deep-dive lesson to its last unit. */
+export const COURSES: Subject[] = BASE_COURSES.map((c) => ({
+  ...c,
+  units: c.units.map((u, i) =>
+    i === c.units.length - 1 ? { ...u, lessons: [...u.lessons, DEEP_DIVES[c.id]] } : u,
+  ),
+}));
 
 export const BY_ID: Record<string, Subject> = Object.fromEntries(
   COURSES.map((c) => [c.id, c]),

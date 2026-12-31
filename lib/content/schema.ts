@@ -162,8 +162,8 @@ export const TOTALS = {
 export const FROZEN_INVENTORY = {
   courses: 9,
   units: 36,
-  lessons: 102,
-  quizQuestions: 306,
-  codeBlocks: 101,
+  lessons: 111,
+  quizQuestions: 333,
+  codeBlocks: 106,
   glossaryTerms: 137,
 } as const;

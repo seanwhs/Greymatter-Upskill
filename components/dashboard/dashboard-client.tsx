@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { Show } from "@clerk/nextjs";
 
 import { useProgress } from "@/components/progress/progress-provider";
 import { Badge } from "@/components/ui/badge";
@@ -168,17 +168,17 @@ export function DashboardClient() {
       </Card>
 
       {/* Certificates (signed-in) */}
-      <SignedIn>
+      <Show when="signed-in">
         <CertificatesCard />
-      </SignedIn>
-      <SignedOut>
+      </Show>
+      <Show when="signed-out">
         <Card>
           <CardContent className="pt-5 text-sm text-slate-400">
             Certificates live in your account. As a guest, your progress is safe in this
             browser — <strong className="text-slate-300">sign up and it merges in with one click, nothing lost.</strong>
           </CardContent>
         </Card>
-      </SignedOut>
+      </Show>
 
       {/* Export / import / reset */}
       <Card>

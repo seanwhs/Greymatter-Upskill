@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 import { useProgress } from "@/components/progress/progress-provider";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,8 @@ export function SiteHeader() {
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/playground">Playground</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/math">Math</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/resources">Resources</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/review">Review</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/search">Search</Link>
         </nav>
         <div className="ml-auto flex items-center gap-3">
           {storageDisabled && (
@@ -38,19 +40,28 @@ export function SiteHeader() {
             <span className="hidden sm:inline">{ready ? summary.level.name : "…"}</span>
             <span className="tabular-nums text-violet-300">{ready ? `${summary.xp} XP` : ""}</span>
           </Link>
-          <SignedOut>
+          <Show when="signed-out">
             <SignInButton mode="modal">
               <Button size="sm" variant="ghost">Sign in</Button>
             </SignInButton>
             <SignUpButton mode="modal">
               <Button size="sm">Sign up</Button>
             </SignUpButton>
-          </SignedOut>
-          <SignedIn>
-            <UserButton afterSignOutUrl="/" />
-          </SignedIn>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
         </div>
       </div>
+        <nav aria-label="Main, mobile" className="flex gap-1 overflow-x-auto whitespace-nowrap px-2 pb-2 text-sm text-slate-400 md:hidden">
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/courses">Courses</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/paths">Paths</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/playground">Playground</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/math">Math</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/resources">Resources</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/review">Review</Link>
+          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/search">Search</Link>
+        </nav>
     </header>
   );
 }

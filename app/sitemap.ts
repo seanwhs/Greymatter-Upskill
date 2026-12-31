@@ -5,7 +5,7 @@ import { COURSES } from "@/content";
 const BASE = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/courses", "/paths", "/playground", "/math", "/resources", "/about"].map(
+  const staticPages = ["", "/courses", "/paths", "/playground", "/math", "/resources", "/about", "/review", "/search"].map(
     (p) => ({ url: BASE + p, lastModified: new Date() }),
   );
   const lessons = COURSES.flatMap((c) =>

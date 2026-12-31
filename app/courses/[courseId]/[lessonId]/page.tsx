@@ -71,6 +71,7 @@ export default async function LessonPage({
           lessonId={lesson.id}
           index={i}
           lang={block.lang}
+          stage={lesson.code.find((c) => c.lang === "html")?.source}
           label={block.label}
           source={block.source}
           hint={block.hint}

@@ -53,7 +53,8 @@ textarea:focus{border-color:#8b7cf6}
 `;
 
 function jsonBlock(data: unknown): string {
-  const payload = JSON.stringify(data).replace(/</g, "<\\/");
+  // Escape every "<" as a JSON unicode escape: safe inside <script>, and parses back unchanged.
+  const payload = JSON.stringify(data).replace(/</g, "\\u003c");
   return '<script id="initial" type="application/json">' + payload + "</script>";
 }
 
@@ -393,7 +394,9 @@ button { background: #2dd4bf; border: none; padding: 10px 18px;
 }`,
 };
 
-export function playgroundDoc(lang: string, source: string): { doc: string; height: number } {
+export function playgroundDoc(lang: string, source: string, stage?: string): { doc: string; height: number } {
+  if (stage && lang === "css") return { doc: webHtml(stage, source, ""), height: 860 };
+  if (stage && lang === "js") return { doc: webHtml(stage, "", source), height: 860 };
   if (lang === "nn") return { doc: nnHtml(), height: 760 };
   if (lang === "python") return { doc: pyodideHtml(source, []), height: 860 };
   if (lang === "python-data") return { doc: pyodideHtml(source, DATA_STACK), height: 860 };

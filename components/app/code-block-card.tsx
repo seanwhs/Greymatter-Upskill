@@ -18,6 +18,7 @@ export function CodeBlockCard({
   source,
   hint,
   runnable,
+  stage,
 }: {
   lessonId: string;
   index: number;
@@ -26,10 +27,12 @@ export function CodeBlockCard({
   source: string;
   hint: string;
   runnable: boolean;
+  /** The lesson's HTML block, so its CSS/JS has the page it was written for. */
+  stage?: string;
 }) {
   function run() {
     try {
-      sessionStorage.setItem("gm.handoff", JSON.stringify({ lang, source, from: lessonId }));
+      sessionStorage.setItem("gm.handoff", JSON.stringify({ lang, source, stage, from: lessonId }));
     } catch {
       // storage unavailable — the playground still opens with defaults
     }

@@ -12,7 +12,7 @@ import {
   resolveLang,
 } from "@/lib/playground/html";
 
-type Handoff = { lang: string; source: string; from: string };
+type Handoff = { lang: string; source: string; from: string; stage?: string };
 
 const TABS = [
   { id: "python", label: "🐍 Python (lite)" },
@@ -45,38 +45,30 @@ export function PlaygroundHub() {
     }
   }, [params]);
 
-  const boostNote =
-    handoff && handoff.lang === "python"
-      ? resolveLang("python", handoff.source) !== "python"
-        ? "(boosted to the data stack for this snippet — legacy rule, kept)"
-        : "Loaded from a lesson — it's in the editor below."
-      : null;
+  // Which tab a lesson snippet belongs to, and the language to build it with.
+  const lang = handoff ? resolveLang(handoff.lang, handoff.source) : null;
+  const target: TabId | null = !lang ? null : ["html", "css", "js"].includes(lang) ? "web" : (lang as TabId);
+  const boostNote = handoff
+    ? lang !== handoff.lang
+      ? "(opened in the data stack because it uses data libraries)"
+      : "It's in the editor below."
+    : null;
 
-  const pyLang = handoff ? resolveLang(handoff.lang, handoff.source) : "python";
-  const pySource =
-    handoff && handoff.lang.startsWith("python")
-      ? handoff.source
-      : DEFAULTS.py;
-  const pyDataSource =
-    handoff && handoff.lang === "python-data" ? handoff.source : DEFAULTS.pyData;
-
-  const [docs, setDocs] = React.useState(() => ({
-    python: playgroundDoc("python", pySource),
-    "python-data": playgroundDoc("python-data", pyDataSource),
-    web: playgroundDoc("html", handoff && ["html", "css", "js"].includes(handoff.lang) ? handoff.source : DEFAULTS.html),
-    nn: playgroundDoc("nn", ""),
-  }));
-
-  // rebuild the web doc when a handoff arrives
+  const [tab, setTab] = React.useState<string>("python");
   React.useEffect(() => {
-    setDocs((prev) => ({
-      ...prev,
-      web: playgroundDoc(
-        "html",
-        handoff && ["html", "css", "js"].includes(handoff.lang) ? handoff.source : DEFAULTS.html,
-      ),
-    }));
-  }, [handoff]);
+    if (target) setTab(target);
+  }, [target]);
+
+  const docs = React.useMemo(() => {
+    const built = {
+      python: playgroundDoc("python", DEFAULTS.py),
+      "python-data": playgroundDoc("python-data", DEFAULTS.pyData),
+      web: playgroundDoc("html", DEFAULTS.html),
+      nn: playgroundDoc("nn", ""),
+    };
+    if (handoff && lang && target) built[target] = playgroundDoc(lang, handoff.source, handoff.stage);
+    return built;
+  }, [handoff, lang, target]);
 
   const fromLesson = handoff?.from;
 
@@ -91,7 +83,7 @@ export function PlaygroundHub() {
           {boostNote ?? ""}
         </p>
       )}
-      <Tabs defaultValue="python">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList aria-label="Sandbox">
           {TABS.map((t) => (
             <TabsTrigger key={t.id} value={t.id}>

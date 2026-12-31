@@ -12,12 +12,14 @@ import { DEEP_DIVES } from "./deep-dives";
 import { SUBJECT as how_the_web_works } from "./how_the_web_works";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
+import { SUBJECT as threat_hunting } from "./threat_hunting";
 
-/** The catalog — 12 courses, in display order (Foundations First at the front). */
+/** The catalog — 13 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   networking,
   databases,
+  threat_hunting,
   math_foundations,
   python_programming,
   html_css_programming,

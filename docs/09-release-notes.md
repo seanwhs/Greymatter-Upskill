@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to Threat Hunting (4 units, 8 lessons, 24 quiz questions). Totals: 13 courses, 52 units, 143 lessons, 429 quiz questions, 114 code blocks, 185 glossary terms.
+
 Added: Introduction to Databases (4 units, 8 lessons, 24 quiz questions). Totals: 12 courses, 48 units, 135 lessons, 405 quiz questions, 111 code blocks, 173 glossary terms.
 
 Added: Introduction to Networking (4 units, 8 lessons, 24 quiz questions). Totals: 11 courses, 44 units, 127 lessons, 381 quiz questions, 108 code blocks, 161 glossary terms.

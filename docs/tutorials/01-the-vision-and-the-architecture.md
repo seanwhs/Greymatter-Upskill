@@ -10,7 +10,7 @@ Greymatter Upskill separates storage into three realms with different owners:
 
 | Realm | Lives in | Lifetime | DB reads |
 |---|---|---|---|
-| **Content** (11 courses, 127 lessons, 381 quiz questions, 108 code blocks) | Compiled TypeScript modules in `content/` | Git history | **Zero** |
+| **Content** (12 courses, 135 lessons, 405 quiz questions, 111 code blocks) | Compiled TypeScript modules in `content/` | Git history | **Zero** |
 | **Progress** (completions, counters, streaks, certificates) | Neon Postgres (signed-in) · `localStorage` (guest) | As long as the learner exists | The only hot path |
 | **Identity** | Clerk Cloud (SaaS, free tier) | Clerk's | None (mirrored lazily) |
 

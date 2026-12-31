@@ -83,7 +83,7 @@ The **Mark lesson complete** button is a client island: guest → write to the l
 `/courses/[courseId]/capstone` renders the brief + checklist (≥5 items, from the contract) and the +25 XP claim button, gated client-side by completion state and server-side at certificate time (Part 12). `/paths` renders the five curated orderings (Software Developer, Data & ML, AI Explorer, Foundations First, The Full Brain) with per-step progress derived from the same completions data.
 
 ## Verify your work
-- [ ] All 127 lesson routes render with real migrated content.
+- [ ] All 135 lesson routes render with real migrated content.
 - [ ] Spot-check five lessons against the legacy source — word for word.
 - [ ] Every runnable code block hands off to its playground correctly; TF blocks show the honest non-runnable note.
 - [ ] Prev/next never cross courses; the unit list reflects completion.

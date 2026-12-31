@@ -58,8 +58,8 @@ Priority: **M** = must (v1.0 gate) · **S** = should · **C** = could.
 ### 3.1 Content & catalog (FR-1xx)
 | ID | Requirement | Pri |
 |---|---|:--:|
-| FR-101 | The system renders 11 courses / 44 units / 127 lessons / 381 quiz questions from `content/*.ts`, with zero DB queries on course, lesson, path, and resources pages | M |
-| FR-127 | Every lesson page shows: unit position, title, minutes, objectives, markdown body (h2 sections, tables, lists; no h1), 0–2 code blocks with run affordance, key points, practice challenges, and its 3-question quiz | M |
+| FR-101 | The system renders 12 courses / 48 units / 135 lessons / 405 quiz questions from `content/*.ts`, with zero DB queries on course, lesson, path, and resources pages | M |
+| FR-135 | Every lesson page shows: unit position, title, minutes, objectives, markdown body (h2 sections, tables, lists; no h1), 0–2 code blocks with run affordance, key points, practice challenges, and its 3-question quiz | M |
 | FR-103 | Lesson ids are globally unique and prefixed per course; navigation (prev/next) never crosses course boundaries | M |
 | FR-104 | A lesson's completion state is visible in its unit list before and after completion | M |
 | FR-105 | Course pages expose capstone (brief + ≥5-item checklist) and glossary (≥12 terms); `/resources` aggregates all glossaries + cheatsheets with term search | M |

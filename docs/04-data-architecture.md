@@ -113,7 +113,7 @@ Capstone completions: stored in `lesson_completions` (capstone is a special less
 | `certificates(user_id)` | b-tree | dashboard certificate list |
 | `lesson_completions(lesson_id)` | b-tree, **optional** | only if future admin queries ask "who completed X" — skipped in v1 (YAGNI) |
 
-Rationale: at classroom scale (≤10k users × 127 lessons) the composite PKs make every query an index probe; secondary indexes would add write cost for queries nobody runs yet. Deliberate minimalism — add indexes when real access patterns demand them.
+Rationale: at classroom scale (≤10k users × 135 lessons) the composite PKs make every query an index probe; secondary indexes would add write cost for queries nobody runs yet. Deliberate minimalism — add indexes when real access patterns demand them.
 
 ## 5. The two hot transactions
 
@@ -173,4 +173,4 @@ Import tolerates the legacy Streamlit format (`{"app":"greymatter-upskill","prog
 - **Migrations:** Drizzle-kit, forward-only files in `db/migrations/`; destructive changes require a new explicit step; no auto-sync in production.
 - **Retention:** progress rows live as long as the account exists; certificate rows are never deleted (verification integrity); account deletion (via Clerk) cascades app rows by FK.
 - **Backup:** Neon point-in-time restore on free tier for the database; content realm is git. A nightly `pg_dump`-style export is documented in 07-Admin Guide §6 for paranoid operators.
-- **Volume estimate (free-tier sanity):** 1,000 learners × 127 lessons ≈ 127k completion rows (~15 MB) — trivially inside Neon free limits.
+- **Volume estimate (free-tier sanity):** 1,000 learners × 135 lessons ≈ 135k completion rows (~15 MB) — trivially inside Neon free limits.

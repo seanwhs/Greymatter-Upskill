@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to Databases (4 units, 8 lessons, 24 quiz questions). Totals: 12 courses, 48 units, 135 lessons, 405 quiz questions, 111 code blocks, 173 glossary terms.
+
 Added: Introduction to Networking (4 units, 8 lessons, 24 quiz questions). Totals: 11 courses, 44 units, 127 lessons, 381 quiz questions, 108 code blocks, 161 glossary terms.
 
 Added: How the Web Works (4 units, 8 lessons, 24 quiz questions), one advanced lesson in each earlier course, search, review mode, Clerk Core 3 and playground fixes. Totals: 10 courses, 40 units, 119 lessons, 357 quiz questions, 107 code blocks, 149 glossary terms.

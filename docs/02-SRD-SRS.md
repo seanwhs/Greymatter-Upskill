@@ -58,8 +58,8 @@ Priority: **M** = must (v1.0 gate) · **S** = should · **C** = could.
 ### 3.1 Content & catalog (FR-1xx)
 | ID | Requirement | Pri |
 |---|---|:--:|
-| FR-101 | The system renders 13 courses / 52 units / 143 lessons / 429 quiz questions from `content/*.ts`, with zero DB queries on course, lesson, path, and resources pages | M |
-| FR-143 | Every lesson page shows: unit position, title, minutes, objectives, markdown body (h2 sections, tables, lists; no h1), 0–2 code blocks with run affordance, key points, practice challenges, and its 3-question quiz | M |
+| FR-101 | The system renders 14 courses / 56 units / 151 lessons / 453 quiz questions from `content/*.ts`, with zero DB queries on course, lesson, path, and resources pages | M |
+| FR-151 | Every lesson page shows: unit position, title, minutes, objectives, markdown body (h2 sections, tables, lists; no h1), 0–2 code blocks with run affordance, key points, practice challenges, and its 3-question quiz | M |
 | FR-103 | Lesson ids are globally unique and prefixed per course; navigation (prev/next) never crosses course boundaries | M |
 | FR-104 | A lesson's completion state is visible in its unit list before and after completion | M |
 | FR-105 | Course pages expose capstone (brief + ≥5-item checklist) and glossary (≥12 terms); `/resources` aggregates all glossaries + cheatsheets with term search | M |
@@ -100,7 +100,7 @@ Priority: **M** = must (v1.0 gate) · **S** = should · **C** = could.
 | FR-402 | Every progress/certificate route handler resolves `userId` from the Clerk session server-side (`auth()`); user id in a request body is never trusted | M |
 | FR-403 | A learner profile row is lazily created (id = Clerk userId) on first progress write; display name defaults to Clerk-provided name and is editable | M |
 | FR-404 | On first sign-in with a non-empty guest snapshot, the client calls `POST /api/progress/import`; merge policy: union of completions (each new row awards its XP), counters max(local, server), XP recomputed, streak = max(days) with server date logic | M |
-| FR-429 | Merge is idempotent: re-importing the same snapshot changes nothing | M |
+| FR-453 | Merge is idempotent: re-importing the same snapshot changes nothing | M |
 | FR-406 | Signed-out guests never transmit progress unless the learner triggers export or sign-up | M |
 
 ### 3.5 Certificates (FR-5xx)
@@ -147,7 +147,7 @@ Priority: **M** = must (v1.0 gate) · **S** = should · **C** = could.
 | `POST /api/progress/reset` | deletes the caller's progress rows |
 | `POST /api/certificates` | `{courseId, name}` → `{code}` or 409 not-eligible |
 | `GET  /certificates/[code]` | public verification (page, not API) |
-| Errors | `{error: string}` + proper status (401/403/404/409/422/429); never stack traces |
+| Errors | `{error: string}` + proper status (401/403/404/409/422/453); never stack traces |
 
 ## 6. Quality attributes
 | ID | Attribute | Requirement |

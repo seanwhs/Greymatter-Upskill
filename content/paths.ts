@@ -47,13 +47,18 @@ export const PATHS: PathStep[] = [
     "steps": [
       "math_foundations",
       "python_programming",
+      "how_the_web_works",
       "html_css_programming",
       "js_programming",
       "data_science",
       "machine_learning",
       "intro_ai",
       "scikit_learn",
-      "tensorflow"
+      "tensorflow",
+      "networking",
+      "databases",
+      "threat_hunting",
+      "malware_analysis"
     ]
   }
 ];

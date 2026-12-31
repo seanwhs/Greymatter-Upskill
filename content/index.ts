@@ -13,13 +13,15 @@ import { SUBJECT as how_the_web_works } from "./how_the_web_works";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
+import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 13 courses, in display order (Foundations First at the front). */
+/** The catalog — 14 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   networking,
   databases,
   threat_hunting,
+  malware_analysis,
   math_foundations,
   python_programming,
   html_css_programming,

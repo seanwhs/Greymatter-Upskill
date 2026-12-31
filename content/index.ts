@@ -9,9 +9,11 @@ import { SUBJECT as intro_ai } from "./intro_ai";
 import { SUBJECT as scikit_learn } from "./scikit_learn";
 import { SUBJECT as tensorflow } from "./tensorflow";
 import { DEEP_DIVES } from "./deep-dives";
+import { SUBJECT as how_the_web_works } from "./how_the_web_works";
 
-/** The catalog — 9 courses, in display order (Foundations First at the front). */
+/** The catalog — 10 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
+  how_the_web_works,
   math_foundations,
   python_programming,
   html_css_programming,
@@ -27,7 +29,7 @@ const BASE_COURSES: Subject[] = [
 export const COURSES: Subject[] = BASE_COURSES.map((c) => ({
   ...c,
   units: c.units.map((u, i) =>
-    i === c.units.length - 1 ? { ...u, lessons: [...u.lessons, DEEP_DIVES[c.id]] } : u,
+    i === c.units.length - 1 && DEEP_DIVES[c.id] ? { ...u, lessons: [...u.lessons, DEEP_DIVES[c.id]] } : u,
   ),
 }));
 

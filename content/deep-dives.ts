@@ -4,7 +4,7 @@ import type { Subject } from "@/lib/content/schema";
 type Lesson = Subject["units"][number]["lessons"][number];
 type Quiz = [q: string, right: string, w1: string, w2: string, w3: string, explain: string];
 
-function lesson(id: string, title: string, objectives: string[], body: string, key_points: string[], practice: string[], quiz: Quiz[], code: Lesson["code"] = []): Lesson {
+export function lesson(id: string, title: string, objectives: string[], body: string, key_points: string[], practice: string[], quiz: Quiz[], code: Lesson["code"] = []): Lesson {
   return {
     id, title, minutes: 20, objectives, body, code, key_points, practice,
     quiz: quiz.map(([q, right, w1, w2, w3, explain], i) => {

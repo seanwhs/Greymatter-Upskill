@@ -40,8 +40,8 @@ Rules enforced by `npm run validate`:
 - valid code languages; web (`html`) sources may be bare fragments or full
   documents (the sandbox composer injects CSS/JS either way — legacy behavior kept);
 - bodies non-empty, no H1; glossary ≥ 12; capstone checklist ≥ 5;
-- **the frozen inventory must match exactly**: 9 courses · 36 units · 102
-  lessons · 306 quiz questions · 101 code blocks · 137 glossary terms.
+- **the frozen inventory must match exactly**: 10 courses · 40 units · 102
+  lessons · 357 quiz questions · 107 code blocks · 149 glossary terms.
 
 Legacy rule kept: a `python` (lite) snippet whose source mentions
 numpy/pandas/sklearn/matplotlib is auto-boosted to `python-data` at the playground.

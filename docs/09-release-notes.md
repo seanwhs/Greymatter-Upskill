@@ -1,4 +1,8 @@
 # Release Notes — Greymatter Upskill v1.0.0
+
+## 2027-01-01
+
+Added: How the Web Works (4 units, 8 lessons, 24 quiz questions), one advanced lesson in each earlier course, search, review mode, Clerk Core 3 and playground fixes. Totals: 10 courses, 40 units, 119 lessons, 357 quiz questions, 107 code blocks, 149 glossary terms.
 **Release date:** 2026-12-31 · **Codename:** *Second Brain* · **Replaces:** Streamlit v0.x ("Upskill on Streamlit")
 
 ---

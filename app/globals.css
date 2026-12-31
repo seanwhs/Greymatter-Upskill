@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* Greymatter Upskill — dark-first theme, violet/teal accents carried over
+   from the Streamlit build (docs 06 §2). Light is provided for system-preference
+   users; the certificate renders on a light surface by design. */
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --gm-bg: #0e1117;
+  --gm-panel: #161b26;
+  --gm-accent: #8b7cf6;
+  --gm-accent-2: #2dd4bf;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --gm-bg: #f4f6fb;
+    --gm-panel: #ffffff;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--gm-bg);
+  color: #e6e9f0;
+  font-family: var(--font-sans);
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    background: var(--gm-bg);
+    color: #1c2433;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gm-accent);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Lesson/course prose — the markdown body renderer's styles */
+.prose-gm {
+  line-height: 1.75;
+  color: #cbd3e1;
+}
+@media (prefers-color-scheme: light) {
+  .prose-gm {
+    color: #2a3446;
+  }
+}
+.prose-gm h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f1f4fb;
+  margin: 2rem 0 0.75rem;
+}
+@media (prefers-color-scheme: light) {
+  .prose-gm h2 {
+    color: #1a2233;
+  }
+}
+.prose-gm h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #dde3f0;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-gm p {
+  margin: 0.75rem 0;
+}
+.prose-gm ul,
+.prose-gm ol {
+  margin: 0.75rem 0 0.75rem 1.4rem;
+}
+.prose-gm ul {
+  list-style: disc;
+}
+.prose-gm ol {
+  list-style: decimal;
+}
+.prose-gm li {
+  margin: 0.3rem 0;
+}
+.prose-gm strong {
+  color: #f1f4fb;
+  font-weight: 700;
+}
+@media (prefers-color-scheme: light) {
+  .prose-gm strong {
+    color: #121a28;
+  }
+}
+.prose-gm code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: rgba(139, 124, 246, 0.12);
+  border: 1px solid rgba(139, 124, 246, 0.25);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  color: #c9c2ff;
+}
+.prose-gm pre {
+  background: #0a0d13;
+  border: 1px solid #2a3245;
+  border-radius: 10px;
+  padding: 1rem;
+  overflow: auto;
+  margin: 1rem 0;
+}
+.prose-gm pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dbe2f0;
+}
+.prose-gm table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.92em;
+}
+.prose-gm th {
+  text-align: left;
+  border-bottom: 2px solid #8b7cf6;
+  padding: 0.5rem 0.75rem;
+  color: #f1f4fb;
+  font-weight: 700;
+}
+.prose-gm td {
+  border-bottom: 1px solid #2a3245;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+.prose-gm blockquote {
+  border-left: 3px solid var(--gm-accent);
+  margin: 1rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: #aab3c8;
+}
+.prose-gm hr {
+  border: none;
+  border-top: 1px solid #2a3245;
+  margin: 2rem 0;
+}
+.prose-gm a {
+  color: #a99cf9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

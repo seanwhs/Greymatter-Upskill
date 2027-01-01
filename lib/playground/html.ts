@@ -139,6 +139,8 @@ async function boot() {
 }
 boot();
 const out = document.getElementById('out');
+window.addEventListener('unhandledrejection', e => { out.textContent = 'Error: ' + e.reason; });
+window.onerror = m => { out.textContent = 'Error: ' + m; };
 function render(res) {
   let h = '';
   if (res.out) h += escapeHtml(res.out);
@@ -150,6 +152,9 @@ function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&l
 window.run = async function() {
   if (!ready) { status.textContent = 'still booting…'; return; }
   const btn = document.getElementById('run'); btn.disabled = true; status.textContent = 'running…';
+  out.textContent = 'Running… the first run can take a while.';
+  // Python blocks the page while it runs, so let the browser paint this message first.
+  await new Promise(r => setTimeout(r, 50));
   try {
     const extra = document.getElementById('extra').value.trim();
     if (extra) {

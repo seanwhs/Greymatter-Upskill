@@ -18,7 +18,8 @@ export const PATHS: PathStep[] = [
       "nextjs",
       "python_programming",
       "flask",
-      "fastapi"
+      "fastapi",
+      "django"
     ]
   },
   {
@@ -64,6 +65,7 @@ export const PATHS: PathStep[] = [
       "nextjs",
       "flask",
       "fastapi",
+      "django",
       "data_science",
       "machine_learning",
       "intro_ai",

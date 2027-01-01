@@ -16,7 +16,7 @@ export default function HomePage() {
           Learn. Build. <span className="text-violet-400">Repeat.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-400">
-          Nineteen courses from math to TensorFlow — every concept runnable in your browser, quizzes
+          Twenty courses from math to TensorFlow — every concept runnable in your browser, quizzes
           that explain themselves, and progress that survives restarts. Guests keep progress
           locally; accounts keep it forever.
         </p>

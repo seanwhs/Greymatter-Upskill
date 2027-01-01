@@ -11,7 +11,7 @@ GreyMatter Math Tutor lineage). Inventory of what must be preserved and improved
 
 | Asset | Current form | Disposition |
 |---|---|---|
-| 19 courses (Python, JS, HTML/CSS, Data Science, ML, AI, scikit-learn, TensorFlow, Math Foundations) | Python dicts in `content/*.py`, ~8,000 lines | **Migrate programmatically** → typed TypeScript modules |
+| 20 courses (Python, JS, HTML/CSS, Data Science, ML, AI, scikit-learn, TensorFlow, Math Foundations) | Python dicts in `content/*.py`, ~8,000 lines | **Migrate programmatically** → typed TypeScript modules |
 | Authoring contract | `content/SCHEMA.md` + `scripts/validate_content.py` lie-catcher | Port to Zod schema + `npm run validate` |
 | Progress engine | Session-local: XP (lesson +15 / quiz +10 / math +3 / capstone +25), 7 levels, 10 badges, streaks, JSON export/import | **Durable**: guest = localStorage, signed-in = Postgres, one shared engine |
 | Quiz engine | 3 MCQs/lesson, instant feedback, +10 XP on first perfect score | Port unchanged (client-side grading) |
@@ -183,7 +183,7 @@ greymatter-upskill-next/
 | Quiz answers ship to client | Accepted for v1 (low-stakes gamification); server-side grading listed as v2 option |
 | XP reports unverifiable from client | Idempotent grants bound the abuse ceiling (one award per id); documented |
 | Neon free tier cold starts | Acceptable; content pages unaffected (no DB) |
-| Content bundle size (~8k lines × 19 courses) | Per-course dynamic import; content is static and cacheable |
+| Content bundle size (~8k lines × 20 courses) | Per-course dynamic import; content is static and cacheable |
 | Sandbox 10 GB disk + 6 h process limit (build environment) | Lean dependency set, staged installs, build via scripts (per prior project's workarounds) |
 | Lucia excluded | Deprecated March 2025 — Clerk chosen by owner decision (documented deviation, ADR-004); Better Auth documented as FOSS fallback |
 

@@ -2,7 +2,7 @@
 **Series:** Building Greymatter Upskill · [← Prev](02-repo-tour-and-setup.md) · [Next →](04-the-app-router-shell.md) · **Build:** ~60 min
 
 ## What you'll build
-The typed content contract (Zod), the validator that enforces it (the lie-catcher), and the converter that migrates the legacy Streamlit Python dicts into TypeScript — all 19 courses, programmatically.
+The typed content contract (Zod), the validator that enforces it (the lie-catcher), and the converter that migrates the legacy Streamlit Python dicts into TypeScript — all 20 courses, programmatically.
 
 ## 1. Why TS modules (decide it once)
 
@@ -150,7 +150,7 @@ export const COURSES = [math_foundations, python_programming, html_css_programmi
 `npm run validate`, then extend `npm run smoke` to assert the frozen inventory:
 
 ```
-✓ 19 courses · 76 units · 191 lessons · 573 quiz questions · 119 code blocks · 257 glossary terms
+✓ 20 courses · 80 units · 199 lessons · 597 quiz questions · 119 code blocks · 269 glossary terms
 ```
 
 ## Verify your work

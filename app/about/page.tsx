@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { MarkdownBody } from "@/components/app/markdown-body";
 
@@ -12,7 +13,7 @@ const ETHOS = `
 
 Greymatter Upskill grew out of a small, stubborn idea: a **math tutor** that generated
 deterministic practice from seeds — the same seed always produced the same question, so a wrong
-answer was never a moving target. The idea became a nine-course learning platform, first built on
+answer was never a moving target. The idea became a multi-course learning platform, first built on
 Streamlit, then re-platformed onto **Next.js** so progress could survive restarts and certificates
 could mean something.
 
@@ -46,6 +47,26 @@ export default function AboutPage() {
       <div className="mt-6">
         <MarkdownBody source={ETHOS} />
       </div>
+      <section aria-labelledby="author" className="mt-10 rounded-2xl border border-slate-700 p-6">
+        <h2 id="author" className="text-xl font-black text-slate-100">About the author</h2>
+        <div className="mt-4 flex items-center gap-4">
+          <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-violet-500 font-black text-white">SW</span>
+          <p className="text-lg font-bold">Sean Wong</p>
+        </div>
+        <p className="mt-4">
+          Sean is an Enterprise Architect, AI-Native Full-Stack Developer and ACTA-certified Technical
+          Trainer based in Singapore, working where agentic AI engineering meets cybersecurity operations.
+        </p>
+        <p className="mt-3">
+          Greymatter Upskill is built around a practical principle: a pilot shows that a model can do a
+          task; a production system also has to say who may do it, what happens when it fails, what it
+          costs and how anyone would know.
+        </p>
+        <p className="mt-3">
+          The glossaries and cheatsheets behind every course are collected in{" "}
+          <Link className="text-violet-400 underline" href="/resources">Resources</Link>.
+        </p>
+      </section>
     </div>
   );
 }

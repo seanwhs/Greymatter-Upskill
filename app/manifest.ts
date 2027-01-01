@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Greymatter Upskill",
     short_name: "Upskill",
-    description: "Learn. Build. Repeat. — 18 courses, browser playgrounds, durable progress.",
+    description: "Learn. Build. Repeat. — 19 courses, browser playgrounds, durable progress.",
     start_url: "/",
     display: "standalone",
     background_color: "#0e1117",

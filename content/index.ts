@@ -14,18 +14,20 @@ import { SUBJECT as command_line } from "./command_line";
 import { SUBJECT as react19 } from "./react19";
 import { SUBJECT as nextjs } from "./nextjs";
 import { SUBJECT as flask } from "./flask";
+import { SUBJECT as fastapi } from "./fastapi";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 18 courses, in display order (Foundations First at the front). */
+/** The catalog — 19 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   command_line,
   react19,
   nextjs,
   flask,
+  fastapi,
   networking,
   databases,
   threat_hunting,

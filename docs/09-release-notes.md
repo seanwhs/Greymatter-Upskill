@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: FastAPI (4 units, 8 lessons, 24 quiz questions) and an author section on the About page. Totals: 19 courses, 76 units, 191 lessons, 573 quiz questions, 119 code blocks, 257 glossary terms.
+
 Added: Flask (4 units, 8 lessons, 24 quiz questions). Fixed: React 19 and Next.js 16 moved from Data & Machine Learning to the Software Developer path. Totals: 18 courses, 72 units, 183 lessons, 549 quiz questions, 119 code blocks, 245 glossary terms.
 
 Added: Next.js 16 (4 units, 8 lessons, 24 quiz questions). Totals: 17 courses, 68 units, 175 lessons, 525 quiz questions, 119 code blocks, 233 glossary terms.

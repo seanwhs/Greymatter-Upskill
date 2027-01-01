@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Streamlit (4 units, 8 lessons, 24 quiz questions), in the Data & Machine Learning path. Totals: 21 courses, 84 units, 207 lessons, 621 quiz questions, 119 code blocks, 281 glossary terms.
+
 Added: Django (4 units, 8 lessons, 24 quiz questions). Totals: 20 courses, 80 units, 199 lessons, 597 quiz questions, 119 code blocks, 269 glossary terms.
 
 Added: FastAPI (4 units, 8 lessons, 24 quiz questions) and an author section on the About page. Totals: 19 courses, 76 units, 191 lessons, 573 quiz questions, 119 code blocks, 257 glossary terms.

@@ -16,12 +16,13 @@ import { SUBJECT as nextjs } from "./nextjs";
 import { SUBJECT as flask } from "./flask";
 import { SUBJECT as fastapi } from "./fastapi";
 import { SUBJECT as django } from "./django";
+import { SUBJECT as streamlit } from "./streamlit";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 20 courses, in display order (Foundations First at the front). */
+/** The catalog — 21 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   command_line,
@@ -30,6 +31,7 @@ const BASE_COURSES: Subject[] = [
   flask,
   fastapi,
   django,
+  streamlit,
   networking,
   databases,
   threat_hunting,

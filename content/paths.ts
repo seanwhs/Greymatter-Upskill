@@ -30,6 +30,7 @@ export const PATHS: PathStep[] = [
     "steps": [
       "python_programming",
       "data_science",
+      "streamlit",
       "machine_learning",
       "scikit_learn",
       "tensorflow"
@@ -66,6 +67,7 @@ export const PATHS: PathStep[] = [
       "flask",
       "fastapi",
       "django",
+      "streamlit",
       "data_science",
       "machine_learning",
       "intro_ai",

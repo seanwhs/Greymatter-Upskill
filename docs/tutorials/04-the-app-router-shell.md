@@ -27,11 +27,11 @@ import { COURSES } from "@/content";
 export async function generateStaticParams() {
   return COURSES.flatMap((c) =>
     c.units.flatMap((u) => u.lessons.map((l) => ({ courseId: c.id, lessonId: l.id })))
-  );  // 151 lesson routes, prerendered
+  );  // 159 lesson routes, prerendered
 }
 ```
 
-The build log should list all 151 lesson paths as `●` (static). If any lesson route shows `ƒ` (server-rendered on demand), a database or dynamic API leaked into the content path — find it and remove it.
+The build log should list all 159 lesson paths as `●` (static). If any lesson route shows `ƒ` (server-rendered on demand), a database or dynamic API leaked into the content path — find it and remove it.
 
 ## 3. The RSC/client rule
 
@@ -64,7 +64,7 @@ Try importing `db` from a client component: the build must fail. That failure is
 
 ## 6. Layout and metadata
 
-One root layout: header (course links + the progress ring placeholder), footer (FOSS story), dark-first theme. Layouts never fetch content data. Each course page exports `generateMetadata` from the module's title/description — free SEO for 151 lesson pages.
+One root layout: header (course links + the progress ring placeholder), footer (FOSS story), dark-first theme. Layouts never fetch content data. Each course page exports `generateMetadata` from the module's title/description — free SEO for 159 lesson pages.
 
 ## Verify your work
 - [ ] All routes exist and render (placeholder copy is fine).

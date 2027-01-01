@@ -47,6 +47,7 @@ export const PATHS: PathStep[] = [
     "steps": [
       "math_foundations",
       "python_programming",
+      "command_line",
       "how_the_web_works",
       "html_css_programming",
       "js_programming",

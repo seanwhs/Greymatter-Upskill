@@ -10,7 +10,7 @@ Open the site → pick a course card → read the first lesson → press **Run**
 - Never coded → **Foundations First** path (Math Foundations → Python → Data Science).
 - Want to build websites → **Software Developer** (HTML & CSS → JavaScript → Python).
 - Curious about AI → **AI Explorer** or **Data & Machine Learning**.
-- Want everything → **The Full Brain 🧠** (all 14 courses in dependency order).
+- Want everything → **The Full Brain 🧠** (all 15 courses in dependency order).
 
 ## 2. Courses & lessons
 - Every course has units → lessons. A lesson has objectives, a short readable body, runnable code, key points, practice challenges, and a 3-question quiz.
@@ -77,3 +77,8 @@ No analytics. No ads. No tracking scripts. Guest mode uses no cookies. Signed-in
 **Q: Can I redo a quiz for XP?** No — XP is once per achievement. Redo for learning; the explanations stay.
 **Q: Keyboard-only?** Yes — the whole platform is completable without a mouse.
 **Q: Is it really free?** Yes. Free tiers (Vercel/Neon/Clerk) and FOSS code end to end.
+
+
+## Animated diagrams
+
+Some lessons open with a diagram. It starts paused. Use Play, Back, Next and Reset, or focus it and press the left and right arrow keys.

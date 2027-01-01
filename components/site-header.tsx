@@ -17,7 +17,7 @@ export function SiteHeader() {
             Greymatter <span className="text-violet-400">Upskill</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-1 text-sm text-slate-400 md:flex">
+        <nav aria-label="Main" className="ml-2 hidden items-center gap-1 text-sm text-slate-400 lg:flex">
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/courses">Courses</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/paths">Paths</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/playground">Playground</Link>
@@ -53,7 +53,7 @@ export function SiteHeader() {
           </Show>
         </div>
       </div>
-        <nav aria-label="Main, mobile" className="flex gap-1 overflow-x-auto whitespace-nowrap px-2 pb-2 text-sm text-slate-400 md:hidden">
+        <nav aria-label="Main, mobile" className="flex gap-1 overflow-x-auto whitespace-nowrap px-2 pb-2 text-sm text-slate-400 lg:hidden">
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/courses">Courses</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/paths">Paths</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/playground">Playground</Link>

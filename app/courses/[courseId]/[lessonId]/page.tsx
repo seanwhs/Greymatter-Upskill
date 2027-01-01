@@ -1,3 +1,5 @@
+import { StepDiagram } from "@/components/diagram/step-diagram";
+import { DIAGRAMS } from "@/content/diagrams";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -62,6 +64,7 @@ export default async function LessonPage({
       </header>
 
       <div className="mt-6">
+        {DIAGRAMS[lesson.id] && <StepDiagram key={lesson.id} diagram={DIAGRAMS[lesson.id]} />}
         <MarkdownBody source={lesson.body} />
       </div>
 

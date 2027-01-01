@@ -10,14 +10,16 @@ import { SUBJECT as scikit_learn } from "./scikit_learn";
 import { SUBJECT as tensorflow } from "./tensorflow";
 import { DEEP_DIVES } from "./deep-dives";
 import { SUBJECT as how_the_web_works } from "./how_the_web_works";
+import { SUBJECT as command_line } from "./command_line";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 14 courses, in display order (Foundations First at the front). */
+/** The catalog — 15 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
+  command_line,
   networking,
   databases,
   threat_hunting,

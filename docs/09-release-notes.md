@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to Command Line (Bash and PowerShell; 4 units, 8 lessons, 24 quiz questions), animated step diagrams on six lessons, and UI polish. Totals: 15 courses, 60 units, 159 lessons, 477 quiz questions, 117 code blocks, 209 glossary terms.
+
 Added: Introduction to Malware Analysis (4 units, 8 lessons, 24 quiz questions). Totals: 14 courses, 56 units, 151 lessons, 453 quiz questions, 117 code blocks, 197 glossary terms.
 
 Added: Introduction to Threat Hunting (4 units, 8 lessons, 24 quiz questions). Totals: 13 courses, 52 units, 143 lessons, 429 quiz questions, 114 code blocks, 185 glossary terms.

@@ -8,9 +8,9 @@ Open the site → pick a course card → read the first lesson → press **Run**
 
 **Where to start?**
 - Never coded → **Foundations First** path (Math Foundations → Python → Data Science).
-- Want to build websites → **Software Developer** (HTML & CSS → JavaScript → Python).
+- Want to build websites → **Software Developer** (How the Web Works → HTML & CSS → JavaScript → React → Next.js → Python → Flask).
 - Curious about AI → **AI Explorer** or **Data & Machine Learning**.
-- Want everything → **The Full Brain 🧠** (all 16 courses in dependency order).
+- Want everything → **The Full Brain 🧠** (all 18 courses in dependency order).
 
 ## 2. Courses & lessons
 - Every course has units → lessons. A lesson has objectives, a short readable body, runnable code, key points, practice challenges, and a 3-question quiz.

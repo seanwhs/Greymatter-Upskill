@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+Added: Flask (4 units, 8 lessons, 24 quiz questions). Fixed: React 19 and Next.js 16 moved from Data & Machine Learning to the Software Developer path. Totals: 18 courses, 72 units, 183 lessons, 549 quiz questions, 119 code blocks, 245 glossary terms.
+
+Added: Next.js 16 (4 units, 8 lessons, 24 quiz questions). Totals: 17 courses, 68 units, 175 lessons, 525 quiz questions, 119 code blocks, 233 glossary terms.
+
 Added: React 19 (4 units, 8 lessons, 24 quiz questions). Totals: 16 courses, 64 units, 167 lessons, 501 quiz questions, 119 code blocks, 221 glossary terms.
 
 Added: Introduction to Command Line (Bash and PowerShell; 4 units, 8 lessons, 24 quiz questions), animated step diagrams on six lessons, and UI polish. Totals: 15 courses, 60 units, 159 lessons, 477 quiz questions, 117 code blocks, 209 glossary terms.

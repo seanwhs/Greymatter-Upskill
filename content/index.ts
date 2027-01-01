@@ -12,16 +12,20 @@ import { DEEP_DIVES } from "./deep-dives";
 import { SUBJECT as how_the_web_works } from "./how_the_web_works";
 import { SUBJECT as command_line } from "./command_line";
 import { SUBJECT as react19 } from "./react19";
+import { SUBJECT as nextjs } from "./nextjs";
+import { SUBJECT as flask } from "./flask";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 16 courses, in display order (Foundations First at the front). */
+/** The catalog — 18 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   command_line,
   react19,
+  nextjs,
+  flask,
   networking,
   databases,
   threat_hunting,

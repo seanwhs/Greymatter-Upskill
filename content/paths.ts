@@ -10,7 +10,15 @@ export const PATHS: PathStep[] = [
     "title": "Software Developer",
     "icon": "🧑‍💻",
     "blurb": "Build for the web and beyond: pages, then interactivity, then real programs.",
-    "steps": ["html_css_programming", "js_programming", "python_programming"]
+    "steps": [
+      "how_the_web_works",
+      "html_css_programming",
+      "js_programming",
+      "react",
+      "nextjs",
+      "python_programming",
+      "flask"
+    ]
   },
   {
     "id": "data_ml",
@@ -19,7 +27,6 @@ export const PATHS: PathStep[] = [
     "blurb": "The classic modern route: Python → data science → ML → scikit-learn → TensorFlow.",
     "steps": [
       "python_programming",
-      "react",
       "data_science",
       "machine_learning",
       "scikit_learn",
@@ -52,6 +59,9 @@ export const PATHS: PathStep[] = [
       "how_the_web_works",
       "html_css_programming",
       "js_programming",
+      "react",
+      "nextjs",
+      "flask",
       "data_science",
       "machine_learning",
       "intro_ai",

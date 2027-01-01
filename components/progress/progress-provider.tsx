@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuthState } from "@/components/auth/auth-shim";
 
 import { LESSON_IDS } from "@/content/lesson-ids";
 import {
@@ -58,7 +58,8 @@ export function useProgress(): ProgressContextValue {
 const EMPTY_SUMMARY = summarize(emptySnapshot());
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
-  const { isSignedIn, userId } = useAuth();
+  const { isSignedIn: clerkSignedIn, userId } = useAuthState();
+  const isSignedIn = clerkSignedIn && Boolean(userId);
   const [ready, setReady] = React.useState(false);
   const [snapshot, setSnapshot] = React.useState<Snapshot>(emptySnapshot());
   const [mergeState, setMergeState] = React.useState<MergeState>({ kind: "idle" });

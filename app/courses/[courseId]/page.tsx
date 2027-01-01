@@ -6,6 +6,7 @@ import { MarkdownBody } from "@/components/app/markdown-body";
 import { UnitLessonList } from "@/components/app/unit-lesson-list";
 import { Badge } from "@/components/ui/badge";
 import { COURSES } from "@/content";
+import { pathsUsing } from "@/content/paths";
 import { courseById } from "@/lib/content/schema";
 
 // Next 16: params are Promises — always await (docs/tutorials 04 §2 note)
@@ -31,7 +32,8 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
 
   return (
     <article>
-      <header className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+      <header className="gm-card relative overflow-hidden p-6">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1.5" style={{ background: `linear-gradient(90deg, ${course.color}, ${course.color}44 60%, transparent)` }} />
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-4xl" aria-hidden>{course.icon}</span>
           <Badge tone="teal">{course.difficulty}</Badge>
@@ -69,7 +71,28 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
           <ul className="space-y-1.5 text-sm">
             <li><Link className="text-violet-300 underline" href={`/courses/${course.id}/capstone`}>🎓 Capstone & certificate</Link></li>
             <li><Link className="text-violet-300 underline" href="/resources">🗂 Glossaries & cheatsheets</Link></li>
+            {pathsUsing(course.id).slice(0, 1).map((p) => (
+              <li key={p.id}>
+                <Link className="text-teal-300 underline" href={`/paths/${p.id}`}>🧭 Follow as part of {p.icon} {p.title}</Link>
+              </li>
+            ))}
           </ul>
+          {pathsUsing(course.id).length > 0 && (
+            <div className="mt-4">
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Appears in paths</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {pathsUsing(course.id).map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/paths/${p.id}`}
+                    className="rounded-full border border-slate-700/70 px-2.5 py-1 text-xs text-slate-300 hover:border-violet-500/60 hover:text-slate-100"
+                  >
+                    {p.icon} {p.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

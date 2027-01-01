@@ -1,12 +1,20 @@
 import type { MetadataRoute } from "next";
 
+import { BASE_PATH } from "@/lib/env";
+import { COURSES } from "@/content";
+import { TOTALS } from "@/lib/content/schema";
+
+/** Required so the route is emitted as a static file under output: export. */
+export const dynamic = "force-static";
+
 /** PWA manifest — installable learning platform (enrichment, docs PRD §8). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Greymatter Upskill",
     short_name: "Upskill",
-    description: "Learn. Build. Repeat. — 21 courses, browser playgrounds, durable progress.",
-    start_url: "/",
+    description: `Learn. Build. Repeat. — ${COURSES.length} courses, ${TOTALS.lessons} lessons, browser playgrounds, durable progress.`,
+    start_url: `${BASE_PATH || ""}/`,
+    scope: `${BASE_PATH || ""}/`,
     display: "standalone",
     background_color: "#0e1117",
     theme_color: "#0e1117",

@@ -1,16 +1,17 @@
 # 🧠 Greymatter Upskill
 
-**Learn. Build. Repeat.** A free, FOSS learning platform: 27 courses (math → Python →
-web → data → ML → AI → TensorFlow) with runnable code in every lesson, browser
-playgrounds, deterministic math practice, durable progress, and verifiable certificates.
+**Learn. Build. Repeat.** A free learning platform: **34 courses** (math → Python → web → data →
+ML → AI → GenAI → security) with runnable code in every lesson, browser playgrounds, deterministic
+math practice, durable progress, a day/night reading theme, **13 curated learning paths** with
+click-through syllabuses, and verifiable certificates.
 
-The Next.js re-platform of the original Streamlit app — same catalog (255 lessons,
-765 quiz questions, 131 code blocks, ~17.8k words), same XP economy (15/10/3/25),
-same levels and badges — now with durable progress (guest localStorage / member
-Postgres), real accounts, and server-verified certificate codes.
+The Next.js re-platform of the original Streamlit app — now expanded to **311 lessons,
+933 quiz questions, 202 code blocks, 493 glossary terms** — same XP economy (15/10/3/25),
+same levels and badges — durable progress (guest localStorage / member Postgres), real accounts,
+server-verified certificate codes, **and a one-command static build for GitHub Pages**.
 
 > **Documentation:** see `docs/INDEX.md` (PRD, SRS, architecture guides, admin/user
-> guides, release notes), `docs/tutorials/` (14-part build series), and
+> guides, release notes), `docs/tutorials/` (15-part build series), and
 > `docs/book-workbook/` (the book + companion workbook, docx).
 
 ## Stack (and one documented deviation)
@@ -57,6 +58,23 @@ key works locally).
 
 Full runbook: `docs/07-admin-guide.md`.
 
+## Publish free on GitHub Pages (static, guest-first)
+
+No Neon, no Clerk, no server — just a static site you can hand to anyone:
+
+```bash
+npm ci
+npm run build:pages            # writes ./out (server auth/APIs auto-stashed for the build)
+```
+
+- **Auto**: push to `main` and the `Deploy to GitHub Pages` workflow (`.github/workflows/deploy-pages.yml`)
+  builds `out/` and publishes it. In repo **Settings → Pages**, set **Source = GitHub Actions**.
+- Set the site's base path (a project site lives at `/<repo>/`) via `NEXT_PUBLIC_BASE_PATH`
+  — the workflow computes it for you. For a root domain site, leave it empty.
+- Everything works in the browser: courses, lessons, quizzes, all playgrounds, math practice,
+  learning-path syllabuses, day/night, JSON export/import, and **locally-issued certificates**
+  (downloaded as PNG; the account/server verification flow lives in the full-stack deploy).
+
 ## Scripts
 
 | Script | Job |
@@ -65,6 +83,8 @@ Full runbook: `docs/07-admin-guide.md`.
 | `npm run smoke` | engine self-check: XP identity, merge fixpoint, levels, math determinism |
 | `npm test` | vitest property tests (engine, merge, math) |
 | `npm run db:migrate` | applies forward-only SQL migrations |
+| `npm run lesson-ids` | regenerates `content/lesson-ids.ts` from the catalog |
+| `npm run build:pages` | one-command static export to `./out` for GitHub Pages (guest mode) |
 | `npm run content:convert` | regenerates `content/*.ts` from `_legacy-streamlit/` (idempotent) |
 | `npm run build` | production build (102 statically prerendered lesson routes) |
 

@@ -7,8 +7,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "node scripts/pages-build.mjs",
     "start": "next start",
     "validate": "tsx scripts/validate-content.ts",
+    "lesson-ids": "tsx scripts/gen-lesson-ids.ts",
     "smoke": "tsx scripts/smoke.ts",
     "test": "vitest run",
     "db:migrate": "tsx scripts/migrate.ts",

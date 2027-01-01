@@ -22,7 +22,7 @@ SUBJECT = {
           title, minutes, objectives: [2+],
           body: "markdown, ## sections, tables, lists — NO H1",
           code: [        // 0–2 blocks
-            { lang: "python|python-data|html|css|js",
+            { lang: "python|python-data|html|css|js|ts|shell|git|sql|docker|yaml",
               label, source, hint, runnable: true|false } ],
           key_points: [3+], practice: [...],
           quiz: [ { q, options: [4], answer: 0..3, explain } ] } ] } ],
@@ -40,9 +40,14 @@ Rules enforced by `npm run validate`:
 - valid code languages; web (`html`) sources may be bare fragments or full
   documents (the sandbox composer injects CSS/JS either way — legacy behavior kept);
 - bodies non-empty, no H1; glossary ≥ 12; capstone checklist ≥ 5;
-- **the frozen inventory must match exactly**: 27 courses · 108 units · 102
-  lessons · 765 quiz questions · 131 code blocks · 353 glossary terms.
+ - **the frozen inventory must match exactly** (currently 34 courses · 136 units ·
+   311 lessons · 933 quiz questions · 202 code blocks · 493 glossary terms — see
+   `FROZEN_INVENTORY` in `lib/content/schema.ts`, which is the live authority).
 
 Legacy rule kept: a `python` (lite) snippet whose source mentions
 numpy/pandas/sklearn/matplotlib is auto-boosted to `python-data` at the playground.
 TensorFlow code blocks carry `runnable: false` (WASM limitation) — set by the converter.
+
+Display-only block languages (`ts`, `shell`, `git`, `sql`, `docker`, `yaml`) have no
+browser runtime; they must set `runnable: false` and a short `note` telling the learner
+where to run them. The lesson card renders `note` in place of the TensorFlow default.

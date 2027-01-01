@@ -1,20 +1,95 @@
 @import "tailwindcss";
 
-/* Greymatter Upskill — dark-first theme, violet/teal accents carried over
-   from the Streamlit build (docs 06 §2). Light is provided for system-preference
-   users; the certificate renders on a light surface by design. */
+/* ============================================================================
+   Greymatter Upskill — day/night theming.
+   Dark stays the authored default. The toggle sets data-theme="light" on
+   <html>, which FLIPS THE NEUTRAL SCALE BY REBINDING CSS VARIABLES: every
+   Tailwind utility resolves to var(--color-slate-*), so redefining those
+   variables (and --gm-* tokens + a handful of .text-<accent> rules) restyles
+   the whole platform without touching component markup.
+   ========================================================================== */
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 :root {
   color-scheme: dark;
+  /* greymatter semantic tokens (dark) */
   --gm-bg: #0e1117;
+  --gm-bg-soft: #10141d;
   --gm-panel: #161b26;
+  --gm-line: #2a3245;
+  --gm-text: #e6e9f0;
+  --gm-text-muted: #9aa3bd;
   --gm-accent: #8b7cf6;
   --gm-accent-2: #2dd4bf;
+  --gm-prose-head: #f1f4fb;
+  --gm-prose-body: #cbd3e1;
+  --gm-prose-soft: #aab3c8;
+  --gm-code-bg: #0a0d13;
+  --gm-code-text: #dbe2f0;
+  --gm-inline-code-bg: rgba(139, 124, 246, 0.12);
+  --gm-inline-code-border: rgba(139, 124, 246, 0.25);
+  --gm-inline-code-text: #c9c2ff;
+  --gm-shadow: 0 1px 2px rgb(2 6 23 / 0.45), 0 8px 24px -12px rgb(2 6 23 / 0.6);
+  --gm-glow: 0 0 0 1px rgb(139 124 246 / 0.16), 0 18px 50px -20px rgb(139 124 246 / 0.35);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Inverted neutrals: utilities named for dark steps now paint light surfaces,
+     and steps named for light text paint ink. Roles survive the flip. */
+  --color-slate-50: #020617;
+  --color-slate-100: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+
+  --gm-bg: #f4f6fb;
+  --gm-bg-soft: #eef1f8;
+  --gm-panel: #ffffff;
+  --gm-line: #dbe1ec;
+  --gm-text: #101827;
+  --gm-text-muted: #4b5a72;
+  --gm-accent: #6d28d9;
+  --gm-accent-2: #0d9488;
+  --gm-prose-head: #0f172a;
+  --gm-prose-body: #334155;
+  --gm-prose-soft: #475569;
+  --gm-code-bg: #f1f3f9;
+  --gm-code-text: #1e293b;
+  --gm-inline-code-bg: rgba(109, 40, 217, 0.08);
+  --gm-inline-code-border: rgba(109, 40, 217, 0.22);
+  --gm-inline-code-text: #5b21b6;
+  --gm-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18);
+  --gm-glow: 0 0 0 1px rgb(109 40 217 / 0.14), 0 18px 40px -20px rgb(15 23 42 / 0.25);
+
+  /* Pale accent washes were tuned for a dark canvas: deepen accent TEXT on
+     light surfaces while backgrounds/borders keep their usable mid-steps.
+     Out-of-layer rules win over layered utilities in the cascade. */
+  .text-violet-100, .text-violet-200 { color: #4c1d95; }
+  .text-violet-300 { color: #6d28d9; }
+  .text-violet-400 { color: #7c3aed; }
+  .text-teal-100, .text-teal-200 { color: #115e59; }
+  .text-teal-300 { color: #0f766e; }
+  .text-teal-400 { color: #0d9488; }
+  .text-rose-400 { color: #be123c; }
+  .text-red-200, .text-red-300 { color: #b91c1c; }
+  .text-red-400 { color: #b91c1c; }
+  .text-amber-200, .text-amber-300 { color: #92400e; }
+  .text-sky-300 { color: #0369a1; }
+  .text-emerald-300, .text-emerald-400 { color: #047857; }
+  .text-blue-300 { color: #1d4ed8; }
+  .hover\:text-white:hover { color: #0b1220; }
 }
 
 html {
@@ -36,8 +111,38 @@ html {
 
 body {
   background: var(--gm-bg);
-  color: #e6e9f0;
+  color: var(--gm-text);
   font-family: var(--font-sans);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(139 124 246 / 0.35);
+}
+::backdrop {
+  background: rgb(2 6 23 / 0.55);
+}
+
+/* Subtle scrollbars that follow the theme via color-scheme + soft thumb */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(100 116 139 / 0.5) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(100 116 139 / 0.45);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.75);
+  background-clip: content-box;
 }
 
 /* Skip link */
@@ -55,21 +160,23 @@ body {
   left: 0;
 }
 
-/* Lesson/course prose — the markdown body renderer's styles */
+/* ---------------------------------------------------------------------------
+   Lesson/course prose — theme-driven (was hard-coded dark hexes).
+   --------------------------------------------------------------------------- */
 .prose-gm {
   line-height: 1.75;
-  color: #cbd3e1;
+  color: var(--gm-prose-body);
 }
 .prose-gm h2 {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #f1f4fb;
+  color: var(--gm-prose-head);
   margin: 2rem 0 0.75rem;
 }
 .prose-gm h3 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #dde3f0;
+  color: var(--gm-prose-head);
   margin: 1.5rem 0 0.5rem;
 }
 .prose-gm p {
@@ -89,21 +196,21 @@ body {
   margin: 0.3rem 0;
 }
 .prose-gm strong {
-  color: #f1f4fb;
+  color: var(--gm-prose-head);
   font-weight: 700;
 }
 .prose-gm code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: rgba(139, 124, 246, 0.12);
-  border: 1px solid rgba(139, 124, 246, 0.25);
+  background: var(--gm-inline-code-bg);
+  border: 1px solid var(--gm-inline-code-border);
   border-radius: 6px;
   padding: 0.1em 0.4em;
-  color: #c9c2ff;
+  color: var(--gm-inline-code-text);
 }
 .prose-gm pre {
-  background: #0a0d13;
-  border: 1px solid #2a3245;
+  background: var(--gm-code-bg);
+  border: 1px solid var(--gm-line);
   border-radius: 10px;
   padding: 1rem;
   overflow: auto;
@@ -113,7 +220,7 @@ body {
   background: none;
   border: none;
   padding: 0;
-  color: #dbe2f0;
+  color: var(--gm-code-text);
 }
 .prose-gm table {
   width: 100%;
@@ -123,13 +230,13 @@ body {
 }
 .prose-gm th {
   text-align: left;
-  border-bottom: 2px solid #8b7cf6;
+  border-bottom: 2px solid var(--gm-accent);
   padding: 0.5rem 0.75rem;
-  color: #f1f4fb;
+  color: var(--gm-prose-head);
   font-weight: 700;
 }
 .prose-gm td {
-  border-bottom: 1px solid #2a3245;
+  border-bottom: 1px solid var(--gm-line);
   padding: 0.5rem 0.75rem;
   vertical-align: top;
 }
@@ -137,15 +244,15 @@ body {
   border-left: 3px solid var(--gm-accent);
   margin: 1rem 0;
   padding: 0.25rem 0 0.25rem 1rem;
-  color: #aab3c8;
+  color: var(--gm-prose-soft);
 }
 .prose-gm hr {
   border: none;
-  border-top: 1px solid #2a3245;
+  border-top: 1px solid var(--gm-line);
   margin: 2rem 0;
 }
 .prose-gm a {
-  color: #a99cf9;
+  color: var(--gm-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -155,3 +262,92 @@ h1, h2, h3 { text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--gm-accent); outline-offset: 2px; }
 article pre { overflow-x: auto; border-radius: 0.75rem; }
 article table { display: block; overflow-x: auto; }
+
+/* ---------------------------------------------------------------------------
+   Reusable surface + motion primitives (opt-in classes)
+   --------------------------------------------------------------------------- */
+.gm-card {
+  background: var(--gm-panel);
+  border: 1px solid var(--gm-line);
+  border-radius: 1rem;
+  box-shadow: var(--gm-shadow);
+}
+.gm-hover-lift {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.gm-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gm-glow);
+}
+.gm-accent-text { color: var(--gm-accent); }
+.gm-muted { color: var(--gm-text-muted); }
+
+.gm-hero-mesh {
+  background-image:
+    radial-gradient(60rem 30rem at 110% -10%, rgb(45 212 191 / 0.14), transparent 55%),
+    radial-gradient(50rem 28rem at -15% 120%, rgb(139 124 246 / 0.22), transparent 60%),
+    linear-gradient(120deg, var(--gm-panel), var(--gm-bg-soft));
+}
+html[data-theme="light"] .gm-hero-mesh {
+  background-image:
+    radial-gradient(60rem 30rem at 110% -10%, rgb(13 148 136 / 0.10), transparent 55%),
+    radial-gradient(50rem 28rem at -15% 120%, rgb(139 124 246 / 0.14), transparent 60%),
+    linear-gradient(120deg, #ffffff, #eef1f8);
+}
+
+.gm-grid-fade {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.09) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(60% 60% at 50% 0%, black 30%, transparent 100%);
+}
+html[data-theme="light"] .gm-grid-fade {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.06) 1px, transparent 1px);
+}
+
+@keyframes gm-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.gm-fade-up { animation: gm-fade-up 0.45s ease both; }
+
+@keyframes gm-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Theme toggle icons */
+.gm-theme-icon { transition: transform 0.4s ease, opacity 0.25s ease; }
+html[data-theme="light"] .gm-icon-sun { transform: rotate(90deg) scale(0.6); opacity: 0; }
+html[data-theme="light"] .gm-icon-moon { transform: none; opacity: 1; }
+html:not([data-theme="light"]) .gm-icon-sun { transform: none; opacity: 1; }
+html:not([data-theme="light"]) .gm-icon-moon { transform: rotate(-90deg) scale(0.6); opacity: 0; }
+.gm-icon-stack { display: grid; }
+.gm-icon-stack > svg { grid-area: 1 / 1; }
+
+/* Progress bar shimmer for in-flight lessons */
+.gm-bar-live { position: relative; overflow: hidden; }
+.gm-bar-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent);
+  animation: gm-sheen 2.4s ease-in-out infinite;
+}
+@keyframes gm-sheen {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* Horizontal mobile nav: hide the scrollbar chrome */
+.gm-scroll-x { scrollbar-width: none; }
+.gm-scroll-x::-webkit-scrollbar { display: none; }
+
+/* Print: certificates etc. keep their own look; strip chrome */
+@media print {
+  header, footer, .skip-link, .no-print { display: none !important; }
+  body { background: white; color: black; }
+}

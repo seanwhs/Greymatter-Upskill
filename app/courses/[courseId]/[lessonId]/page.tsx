@@ -79,6 +79,7 @@ export default async function LessonPage({
           source={block.source}
           hint={block.hint}
           runnable={block.runnable}
+          note={block.note}
         />
       ))}
 

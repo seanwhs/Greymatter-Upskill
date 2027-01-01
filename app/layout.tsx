@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { ClerkProvider } from "@clerk/nextjs";
+import { AppProviders } from "@/components/auth/app-providers";
 
-import { ProgressProvider } from "@/components/progress/progress-provider";
 import { MergeBanner } from "@/components/progress/merge-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SiteSkipLinks } from "@/components/site-skip-links";
+import { THEME_SNIPPET } from "@/lib/theme";
+import { TOTALS } from "@/lib/content/schema";
 import "./globals.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
@@ -16,7 +18,9 @@ export const metadata: Metadata = {
     template: "%s · Greymatter Upskill",
   },
   description:
-    "A free, FOSS learning platform: 21 courses with runnable code in every lesson, browser playgrounds, deterministic math practice, and progress that survives restarts.",
+    `A free learning platform: ${TOTALS.courses} courses, ${TOTALS.lessons} lessons with runnable code, ` +
+    `${TOTALS.quizQuestions} explained quiz questions, browser playgrounds, deterministic math practice, ` +
+    "curated learning paths, day/night comfort reading, and progress that survives restarts.",
   manifest: "/manifest.webmanifest",
   openGraph: {
     siteName: "Greymatter Upskill",
@@ -25,27 +29,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1117",
+  // Dark first; the no-flash script updates this to a light tone on day mode.
+  themeColor: [{ media: "prefers-color-scheme: light", color: "#f4f6fb" }, { media: "prefers-color-scheme: dark", color: "#0e1117" }, { color: "#0e1117" }],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider>
+    <AppProviders>
       <html lang="en" suppressHydrationWarning>
+        <head>
+          {/* Runs before first paint: applies the saved/system theme (no flash). */}
+          <script dangerouslySetInnerHTML={{ __html: THEME_SNIPPET }} />
+        </head>
         <body>
-          <a href="#main" className="skip-link">
-            Skip to content
-          </a>
-          <ProgressProvider>
-            <MergeBanner />
-            <SiteHeader />
-            <main id="main" className="mx-auto min-h-[70vh] max-w-6xl px-4 py-8">
-              {children}
-            </main>
-            <SiteFooter />
-          </ProgressProvider>
+          <SiteSkipLinks />
+          <MergeBanner />
+          <SiteHeader />
+          <main id="main" className="relative mx-auto min-h-[70vh] max-w-6xl px-4 py-8">
+            {children}
+          </main>
+          <SiteFooter />
         </body>
       </html>
-    </ClerkProvider>
+    </AppProviders>
   );
 }

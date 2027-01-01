@@ -6,3 +6,6 @@ out/
 next-env.d.ts
 _legacy-streamlit/
 drizzle/meta/
+
+# GitHub Pages static export
+.pages-stash/

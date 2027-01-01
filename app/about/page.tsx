@@ -33,6 +33,17 @@ The original brief said *FOSS auth only, no proprietary services*. The project o
 2026-12-31). Everything else is FOSS, and the documented swap path (Better Auth) touches exactly
 two files. We write deviations down instead of hiding them.
 
+## The 2026 enrichment pass
+
+The platform grew from 9 legacy courses to a **34-course catalog** spanning version control,
+TypeScript, testing, spreadsheets, cloud, generative AI and prompt engineering. The **learning
+paths were reorganised** from a flat list into 13 goal-oriented journeys grouped into families —
+foundations, building, data & AI, and securing & shipping — each with its own syllabus page,
+outcome promise and live progress. A **day/night theme** is one click away, remembering your
+choice and honouring your system preference. And the whole platform can now be **published to
+GitHub Pages** as a fully static, guest-first build — same courses, same playgrounds, same
+progress engine — alongside the full-stack Clerk + Postgres deployment.
+
 ## The stack
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui-style owned components on Radix

@@ -4,9 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 
 import { useProgress } from "@/components/progress/progress-provider";
-import { downloadCertificate } from "@/components/certificates/certificate-canvas";
+import { downloadCertificate, guestCertCode } from "@/components/certificates/certificate-canvas";
 import { Button } from "@/components/ui/button";
 import { BY_ID } from "@/content";
+import { IS_STATIC } from "@/lib/env";
+
+function todayLabel() {
+  return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
 
 export function ClaimCertificateButton({ courseId }: { courseId: string }) {
   const { perCourse, signedIn } = useProgress();
@@ -36,15 +41,20 @@ export function ClaimCertificateButton({ courseId }: { courseId: string }) {
     setCode(data.code);
     setName(data.name);
     setState("issued");
-    downloadCertificate({
-      name: data.name,
-      course: courseTitle,
-      code: data.code,
-      date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
-    });
+    downloadCertificate({ name: data.name, course: courseTitle, code: data.code, date: todayLabel() });
   }
 
-  if (!signedIn) {
+  function issueGuest() {
+    const displayName = name.trim() || "A Curious Mind";
+    const localCode = guestCertCode(courseId, displayName);
+    setCode(localCode);
+    setName(displayName);
+    setState("issued");
+    downloadCertificate({ name: displayName, course: courseTitle, code: localCode, date: todayLabel() });
+  }
+
+  // Full-stack, signed-out: nudge to create an account (merge + real verification).
+  if (!signedIn && !IS_STATIC) {
     return (
       <p className="rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm text-slate-400">
         Sign up to claim a verifiable certificate — your guest progress merges in first, nothing lost.
@@ -64,11 +74,12 @@ export function ClaimCertificateButton({ courseId }: { courseId: string }) {
   if (state === "issued" && code) {
     return (
       <div className="rounded-lg border border-teal-500/40 bg-teal-500/10 px-4 py-3 text-sm text-teal-200">
-        🎉 Certificate issued — the PNG downloaded. Verify or share it at{" "}
-        <Link className="underline" href={`/certificates/${code}`}>
-          /certificates/{code}
-        </Link>
-        .
+        🎉 Certificate issued — the PNG downloaded.{" "}
+        {IS_STATIC ? (
+          <span className="text-teal-200/80">Code <code>{code}</code> is locally issued in this offline build.</span>
+        ) : (
+          <>Verify or share it at <Link className="underline" href={`/certificates/${code}`}>/certificates/{code}</Link>.</>
+        )}
       </div>
     );
   }
@@ -84,9 +95,16 @@ export function ClaimCertificateButton({ courseId }: { courseId: string }) {
           placeholder="Your display name"
         />
       </label>
-      <Button onClick={issue} disabled={state === "issuing" || !name.trim()}>
-        🎓 Claim certificate
-      </Button>
+      {IS_STATIC ? (
+        <Button onClick={issueGuest} disabled={!name.trim()}>
+          ⬇ Download certificate
+        </Button>
+      ) : (
+        <Button onClick={issue} disabled={state === "issuing" || !name.trim()}>
+          🎓 Claim certificate
+        </Button>
+      )}
+      {IS_STATIC && <span className="text-xs text-slate-500">saved to this browser · offline build</span>}
       {error && <p role="status" className="text-sm text-red-300">{error}</p>}
     </div>
   );

@@ -115,3 +115,20 @@ export function downloadCertificate(spec: CertSpec) {
   a.download = `greymatter-certificate-${spec.course.toLowerCase().replace(/\s+/g, "-")}.png`;
   a.click();
 }
+
+/**
+ * A deterministic, locally-issued code for guest/static certificates.
+ * It is NOT the server code (which lives only in Postgres); it is a readable
+ * self-check tag so an offline download still looks complete. Format mirrors
+ * the server style: GM-XXXX-XXXX derived from a small FNV hash of the inputs.
+ */
+export function guestCertCode(courseId: string, name = "guest"): string {
+  const str = `${courseId}:${name.toLowerCase()}`;
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  const hex = (h >>> 0).toString(36).toUpperCase().padStart(7, "0").slice(0, 7);
+  return `GM-${hex.slice(0, 4)}-${hex.slice(4, 7)}G`;
+}

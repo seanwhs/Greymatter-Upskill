@@ -1,5 +1,6 @@
 import type { Subject } from "@/lib/content/schema";
 import { SUBJECT as math_foundations } from "./math_foundations";
+import { SUBJECT as spreadsheets } from "./spreadsheets";
 import { SUBJECT as python_programming } from "./python_programming";
 import { SUBJECT as html_css_programming } from "./html_css_programming";
 import { SUBJECT as js_programming } from "./js_programming";
@@ -27,36 +28,55 @@ import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
+import { SUBJECT as git } from "./git";
+import { SUBJECT as typescript } from "./typescript";
+import { SUBJECT as genai } from "./genai";
+import { SUBJECT as prompt_engineering } from "./prompt_engineering";
+import { SUBJECT as testing } from "./testing";
+import { SUBJECT as cloud_computing } from "./cloud_computing";
 
-/** The catalog — 27 courses, in display order (Foundations First at the front). */
+/** The catalog — 34 courses, grouped by learning journey. */
 const BASE_COURSES: Subject[] = [
-  how_the_web_works,
+  // Foundations
+  math_foundations,
+  spreadsheets,
   command_line,
+  how_the_web_works,
+  git,
+  // Programming
+  python_programming,
+  html_css_programming,
+  js_programming,
+  typescript,
+  // Web frameworks
   react19,
   nextjs,
   flask,
   fastapi,
   django,
   streamlit,
+  // Data & databases
   sql,
   data_wrangling,
-  nosql,
-  appsec,
-  devops,
-  devsecops,
-  networking,
   databases,
-  threat_hunting,
-  malware_analysis,
-  math_foundations,
-  python_programming,
-  html_css_programming,
-  js_programming,
+  nosql,
   data_science,
+  // AI & ML
   machine_learning,
   intro_ai,
   scikit_learn,
   tensorflow,
+  genai,
+  // Cloud & security engineering
+  prompt_engineering,
+  cloud_computing,
+  devops,
+  devsecops,
+  networking,
+  appsec,
+  threat_hunting,
+  malware_analysis,
+  testing,
 ];
 
 /** Appends each course's deep-dive lesson to its last unit. */

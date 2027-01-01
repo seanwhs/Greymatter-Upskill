@@ -18,6 +18,7 @@ export function CodeBlockCard({
   source,
   hint,
   runnable,
+  note,
   stage,
 }: {
   lessonId: string;
@@ -27,6 +28,8 @@ export function CodeBlockCard({
   source: string;
   hint: string;
   runnable: boolean;
+  /** Override for why a block can't run in-browser. */
+  note?: string;
   /** The lesson's HTML block, so its CSS/JS has the page it was written for. */
   stage?: string;
 }) {
@@ -58,8 +61,8 @@ export function CodeBlockCard({
       <p className="border-t border-slate-800/70 bg-slate-900/40 px-4 py-2 text-xs text-slate-400">💡 {hint}</p>
       {!runnable && (
         <p className="border-t border-slate-800/70 bg-amber-500/5 px-4 py-2 text-xs leading-relaxed text-amber-300/90">
-          TensorFlow needs GPU/AVX hardware browsers don&apos;t have — read the code, then run the
-          scikit-learn equivalents in the same course (they run fine in the browser).
+          {note ??
+            "TensorFlow needs GPU/AVX hardware browsers don't have — read the code, then run the scikit-learn equivalents in the same course (they run fine in the browser)."}
         </p>
       )}
     </figure>

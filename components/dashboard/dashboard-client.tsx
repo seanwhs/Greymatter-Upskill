@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Show } from "@clerk/nextjs";
+import { Show } from "@/components/auth/auth-shim";
 
 import { useProgress } from "@/components/progress/progress-provider";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { BY_ID } from "@/content";
 import { LESSON_IDS } from "@/content/lesson-ids";
+import { PathProgress } from "@/components/dashboard/path-progress";
 import { BADGES, LEVELS } from "@/lib/progress/engine";
 import { exportGuestSnapshot, parseImportPayload } from "@/lib/progress/local-store";
 
@@ -141,6 +142,16 @@ export function DashboardClient() {
         </CardContent>
       </Card>
 
+      {/* Learning paths progress */}
+      <Card>
+        <CardHeader>
+          <CardTitle>🧭 Learning paths</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <PathProgress />
+        </CardContent>
+      </Card>
+
       {/* Per-course progress */}
       <Card>
         <CardHeader>
@@ -225,13 +236,13 @@ function XPRing({ percent, icon }: { percent: number; icon: string }) {
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Level progress ${percent}%`}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1e293b" strokeWidth="8" />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--gm-line)" strokeWidth="8" />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="#8b7cf6"
+        stroke="var(--gm-accent)"
         strokeWidth="8"
         strokeLinecap="round"
         strokeDasharray={`${(percent / 100) * c} ${c}`}

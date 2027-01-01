@@ -39,7 +39,7 @@ const inv = {
 };
 step(JSON.stringify(inv) === JSON.stringify(FROZEN_INVENTORY),
   `counts ${JSON.stringify(inv)} match frozen ${JSON.stringify(FROZEN_INVENTORY)}`);
-step(PATHS.length === 8, `8 learning paths (found ${PATHS.length})`);
+step(PATHS.length === 13, `13 learning paths (found ${PATHS.length})`);
 step(PATHS.every((p) => p.steps.every((s) => COURSES.some((c) => c.id === s))),
   "every path step references a real course");
 

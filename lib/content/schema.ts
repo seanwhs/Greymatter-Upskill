@@ -13,11 +13,12 @@ export const quizItem = z.object({
 });
 
 export const codeBlockSchema = z.object({
-  lang: z.enum(["python", "python-data", "html", "css", "js"]),
+  lang: z.enum(["python", "python-data", "html", "css", "js", "ts", "shell", "sql", "docker", "yaml", "git"]),
   label: z.string(),
   source: z.string(),
   hint: z.string(),
   runnable: z.boolean().default(true), // TF blocks: false (WASM limitation)
+  note: z.string().optional(), // why a block is display-only (shown instead of the default note)
 });
 
 export const lessonSchema = z.object({
@@ -158,12 +159,12 @@ export const TOTALS = {
   glossaryTerms: COURSES.reduce((n, c) => n + c.glossary.length, 0),
 };
 
-/** The frozen inventory — asserted by npm run smoke (docs 09 §7). */
+/** The frozen inventory — asserted by npm run validate when it disagrees with content. */
 export const FROZEN_INVENTORY = {
-  courses: 27,
-  units: 108,
-  lessons: 255,
-  quizQuestions: 765,
-  codeBlocks: 131,
-  glossaryTerms: 353,
+  courses: 34,
+  units: 136,
+  lessons: 311,
+  quizQuestions: 933,
+  codeBlocks: 202,
+  glossaryTerms: 493,
 } as const;

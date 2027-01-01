@@ -7,10 +7,12 @@ import { CourseCard } from "@/components/app/course-card";
 import type { Subject } from "@/lib/content/schema";
 
 const GROUPS: [name: string, ids: string[]][] = [
-  ["Foundations", ["math_foundations", "command_line", "how_the_web_works", "sql", "databases", "nosql"]],
-  ["Web development", ["html_css_programming", "js_programming", "react", "nextjs", "flask", "fastapi", "django"]],
-  ["Python, data and AI", ["python_programming", "data_wrangling", "data_science", "streamlit", "machine_learning", "scikit_learn", "tensorflow", "intro_ai"]],
-  ["DevOps", ["devops", "devsecops"]],
+  ["Foundations", ["math_foundations", "spreadsheets", "command_line", "how_the_web_works", "git"]],
+  ["Programming", ["html_css_programming", "js_programming", "typescript", "python_programming"]],
+  ["Web development", ["react", "nextjs", "flask", "fastapi", "django", "streamlit"]],
+  ["Databases", ["sql", "databases", "data_wrangling", "nosql"]],
+  ["Data & AI", ["data_science", "machine_learning", "scikit_learn", "tensorflow", "intro_ai", "genai", "prompt_engineering"]],
+  ["Craft & delivery", ["testing", "devops", "devsecops", "cloud_computing"]],
   ["Networking and security", ["networking", "appsec", "threat_hunting", "malware_analysis"]],
 ];
 

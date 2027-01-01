@@ -19,6 +19,7 @@ export const PATHS: PathStep[] = [
     "blurb": "The classic modern route: Python → data science → ML → scikit-learn → TensorFlow.",
     "steps": [
       "python_programming",
+      "react",
       "data_science",
       "machine_learning",
       "scikit_learn",

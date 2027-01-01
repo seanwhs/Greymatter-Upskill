@@ -13,9 +13,9 @@ lesson**. This version re-platforms the original Streamlit application onto **Ne
 signed-in learners keep it in Postgres), deployable **entirely on free tiers** (Vercel
 Hobby + Neon Postgres + Clerk auth), and maintainable by a single author.
 
-The catalog is carried over from the Streamlit build in full: **15 courses · 60 units ·
-159 lessons · 477 quiz questions · 117 code blocks · ~17,800 words of lesson body ·
-209 glossary terms**, migrated programmatically from Python dicts into typed TypeScript
+The catalog is carried over from the Streamlit build in full: **16 courses · 64 units ·
+167 lessons · 501 quiz questions · 119 code blocks · ~17,800 words of lesson body ·
+221 glossary terms**, migrated programmatically from Python dicts into typed TypeScript
 modules validated by a Zod contract.
 
 > **Documented deviation.** The original brief mandates FOSS auth ("no Clerk"). After
@@ -67,7 +67,7 @@ past one concurrent user's session state.
 |---|---|---|---|
 | **Dana, the guest** (16, first code class behind her) | Lands from a search result; wary of signups | Try a lesson + playground instantly; lose nothing if she leaves | Completes 5 lessons, keeps progress in the browser, migrates it when she finally signs up |
 | **Ravi, the returning learner** (24, commuting) | Signed-in on two devices | Same progress on phone and laptop; streak motivation | XP/streak/certificates identical across devices; can export a JSON backup |
-| **Sam, the author** (owner; also the admin) | Maintains 15 courses solo | Safe content edits; catches mistakes before deploy; zero-cost ops | `npm run validate` blocks bad schema; deploy is `git push`; user admin lives in Clerk's dashboard |
+| **Sam, the author** (owner; also the admin) | Maintains 16 courses solo | Safe content edits; catches mistakes before deploy; zero-cost ops | `npm run validate` blocks bad schema; deploy is `git push`; user admin lives in Clerk's dashboard |
 
 ## 5. Product pillars
 
@@ -86,7 +86,7 @@ past one concurrent user's session state.
 | JavaScript: Making the Web Move | 4 | 12 | 36 | 15 | 14 | 1,742 |
 | Introduction to Data Science | 4 | 11 | 33 | 12 | 14 | 2,157 |
 | Introduction to Machine Learning | 4 | 12 | 36 | 12 | 15 | 2,444 |
-| Introduction to AI | 4 | 10 | 30 | 4 | 15 | 2,159 |
+| Introduction to AI | 4 | 10 | 30 | 4 | 15 | 2,167 |
 | Introduction to SciKit-Learn | 4 | 11 | 33 | 11 | 14 | 2,181 |
 | Introduction to TensorFlow | 4 | 12 | 36 | 12 | 15 | 2,233 |
 | **Total** | **36** | **102** | **306** | **101** | **137** | **~17,800** |

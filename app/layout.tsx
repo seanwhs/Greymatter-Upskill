@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s · Greymatter Upskill",
   },
   description:
-    "A free, FOSS learning platform: 15 courses with runnable code in every lesson, browser playgrounds, deterministic math practice, and progress that survives restarts.",
+    "A free, FOSS learning platform: 16 courses with runnable code in every lesson, browser playgrounds, deterministic math practice, and progress that survives restarts.",
   manifest: "/manifest.webmanifest",
   openGraph: {
     siteName: "Greymatter Upskill",

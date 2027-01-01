@@ -7,10 +7,8 @@
 Open the site → pick a course card → read the first lesson → press **Run** on a code block. That's the whole onboarding. You don't need an account to learn, and your progress saves in the browser while you're a guest.
 
 **Where to start?**
-- Never coded → **Foundations First** path (Math Foundations → Python → Data Science).
-- Want to build websites → **Software Developer** (How the Web Works → HTML & CSS → JavaScript → React → Next.js → Python → Flask → FastAPI → Django).
 - Curious about AI → **AI Explorer** or **Data & Machine Learning**.
-- Want everything → **The Full Brain 🧠** (all 21 courses in dependency order).
+- Want everything → **The Full Brain 🧠** (all 22 courses in dependency order).
 
 ## 2. Courses & lessons
 - Every course has units → lessons. A lesson has objectives, a short readable body, runnable code, key points, practice challenges, and a 3-question quiz.
@@ -82,3 +80,13 @@ No analytics. No ads. No tracking scripts. Guest mode uses no cookies. Signed-in
 ## Animated diagrams
 
 Some lessons open with a diagram. It starts paused. Use Play, Back, Next and Reset, or focus it and press the left and right arrow keys.
+
+## Learning paths
+
+- **Foundations First**: math_foundations → command_line → how_the_web_works → python_programming
+- **Web Development**: how_the_web_works → html_css_programming → js_programming → react → nextjs
+- **Python Backend**: python_programming → sql → databases → flask → fastapi → django
+- **Data & Machine Learning**: python_programming → sql → data_science → streamlit → machine_learning → scikit_learn → tensorflow
+- **AI Explorer**: intro_ai → machine_learning → scikit_learn
+- **Cybersecurity**: command_line → how_the_web_works → networking → threat_hunting → malware_analysis
+- **The Full Brain**: every course.

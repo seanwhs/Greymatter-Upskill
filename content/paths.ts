@@ -6,17 +6,39 @@ export type PathStep = { id: string; title: string; icon: string; blurb: string;
 
 export const PATHS: PathStep[] = [
   {
+    "id": "foundations",
+    "title": "Foundations First",
+    "icon": "🧱",
+    "blurb": "Start here: numbers, the command line, the web and your first code.",
+    "steps": [
+      "math_foundations",
+      "command_line",
+      "how_the_web_works",
+      "python_programming"
+    ]
+  },
+  {
     "id": "software",
-    "title": "Software Developer",
+    "title": "Web Development",
     "icon": "🧑‍💻",
-    "blurb": "Build for the web and beyond: pages, then interactivity, then real programs.",
+    "blurb": "Pages, interactivity and full-stack React.",
     "steps": [
       "how_the_web_works",
       "html_css_programming",
       "js_programming",
       "react",
-      "nextjs",
+      "nextjs"
+    ]
+  },
+  {
+    "id": "python_backend",
+    "title": "Python Backend",
+    "icon": "🐍",
+    "blurb": "Python, data storage and web frameworks.",
+    "steps": [
       "python_programming",
+      "sql",
+      "databases",
       "flask",
       "fastapi",
       "django"
@@ -26,9 +48,10 @@ export const PATHS: PathStep[] = [
     "id": "data_ml",
     "title": "Data & Machine Learning",
     "icon": "📈",
-    "blurb": "The classic modern route: Python → data science → ML → scikit-learn → TensorFlow.",
+    "blurb": "From queries and analysis to trained models.",
     "steps": [
       "python_programming",
+      "sql",
       "data_science",
       "streamlit",
       "machine_learning",
@@ -40,21 +63,31 @@ export const PATHS: PathStep[] = [
     "id": "ai_explorer",
     "title": "AI Explorer",
     "icon": "🤖",
-    "blurb": "Concepts first, then practice: what AI is, how models learn, the tools that train them.",
-    "steps": ["intro_ai", "machine_learning", "scikit_learn"]
+    "blurb": "What AI is and how models learn.",
+    "steps": [
+      "intro_ai",
+      "machine_learning",
+      "scikit_learn"
+    ]
   },
   {
-    "id": "foundations",
-    "title": "Foundations First",
-    "icon": "🧱",
-    "blurb": "Mathematics and Python before anything else — the slow road that ends up fastest.",
-    "steps": ["math_foundations", "python_programming", "data_science"]
+    "id": "security",
+    "title": "Cybersecurity",
+    "icon": "🛡️",
+    "blurb": "Networks first, then defence and analysis.",
+    "steps": [
+      "command_line",
+      "how_the_web_works",
+      "networking",
+      "threat_hunting",
+      "malware_analysis"
+    ]
   },
   {
     "id": "full_brain",
     "title": "The Full Brain 🧠",
     "icon": "🧠",
-    "blurb": "Every subject, in dependency order. The whole gym.",
+    "blurb": "Every subject, in dependency order.",
     "steps": [
       "math_foundations",
       "python_programming",
@@ -74,6 +107,7 @@ export const PATHS: PathStep[] = [
       "scikit_learn",
       "tensorflow",
       "networking",
+      "sql",
       "databases",
       "threat_hunting",
       "malware_analysis"

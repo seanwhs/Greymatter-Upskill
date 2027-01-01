@@ -4,7 +4,7 @@ import { PathsView } from "@/components/app/paths-view";
 
 export const metadata: Metadata = {
   title: "Learning Paths",
-  description: "Five curated orderings through the Greymatter Upskill catalog.",
+  description: "Seven curated orderings through the Greymatter Upskill catalog.",
 };
 
 export default function PathsPage() {

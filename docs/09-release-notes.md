@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to SQL (4 units, 8 lessons). Reorganised learning paths into seven: Foundations First, Web Development, Python Backend, Data & Machine Learning, AI Explorer, Cybersecurity and The Full Brain. Totals: 22 courses, 215 lessons, 645 quiz questions.
+
 Added: Streamlit (4 units, 8 lessons, 24 quiz questions), in the Data & Machine Learning path. Totals: 21 courses, 84 units, 207 lessons, 621 quiz questions, 119 code blocks, 281 glossary terms.
 
 Added: Django (4 units, 8 lessons, 24 quiz questions). Totals: 20 courses, 80 units, 199 lessons, 597 quiz questions, 119 code blocks, 269 glossary terms.

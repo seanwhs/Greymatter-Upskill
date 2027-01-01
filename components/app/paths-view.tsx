@@ -8,7 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { BY_ID } from "@/content";
 import { PATHS } from "@/content/paths";
 
-/** The five curated orderings with per-step progress (FR-106). */
+/** The seven curated orderings with per-step progress (FR-106). */
 export function PathsView() {
   const { perCourse } = useProgress();
   return (

@@ -10,7 +10,7 @@ Greymatter Upskill separates storage into three realms with different owners:
 
 | Realm | Lives in | Lifetime | DB reads |
 |---|---|---|---|
-| **Content** (21 courses, 207 lessons, 621 quiz questions, 119 code blocks) | Compiled TypeScript modules in `content/` | Git history | **Zero** |
+| **Content** (22 courses, 215 lessons, 645 quiz questions, 122 code blocks) | Compiled TypeScript modules in `content/` | Git history | **Zero** |
 | **Progress** (completions, counters, streaks, certificates) | Neon Postgres (signed-in) · `localStorage` (guest) | As long as the learner exists | The only hot path |
 | **Identity** | Clerk Cloud (SaaS, free tier) | Clerk's | None (mirrored lazily) |
 
@@ -39,7 +39,7 @@ Write these somewhere you will re-read them:
 
 ## 4. What must not change
 
-The re-platform preserves the Streamlit product exactly where it was right: the full catalog, the XP economy (lesson +15, quiz +10, math +3, capstone +25), the seven levels (Neuron 0 → Mastermind 2000), the ten badges, the five learning paths, the deterministic math engine, and the client-side-only doctrine for playgrounds (the server never executes learner code — a security posture, not a limitation).
+The re-platform preserves the Streamlit product exactly where it was right: the full catalog, the XP economy (lesson +15, quiz +10, math +3, capstone +25), the seven levels (Neuron 0 → Mastermind 2000), the ten badges, the seven learning paths, the deterministic math engine, and the client-side-only doctrine for playgrounds (the server never executes learner code — a security posture, not a limitation).
 
 ## 5. Non-goals (write yours down)
 

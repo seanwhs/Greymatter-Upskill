@@ -52,6 +52,7 @@ export const PATHS: PathStep[] = [
     "steps": [
       "python_programming",
       "sql",
+      "data_wrangling",
       "data_science",
       "streamlit",
       "machine_learning",
@@ -108,6 +109,7 @@ export const PATHS: PathStep[] = [
       "tensorflow",
       "networking",
       "sql",
+      "data_wrangling",
       "databases",
       "threat_hunting",
       "malware_analysis"

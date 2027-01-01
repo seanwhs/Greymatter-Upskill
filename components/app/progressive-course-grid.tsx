@@ -9,7 +9,7 @@ import type { Subject } from "@/lib/content/schema";
 const GROUPS: [name: string, ids: string[]][] = [
   ["Foundations", ["math_foundations", "command_line", "how_the_web_works", "sql", "databases"]],
   ["Web development", ["html_css_programming", "js_programming", "react", "nextjs", "flask", "fastapi", "django"]],
-  ["Python, data and AI", ["python_programming", "data_science", "streamlit", "machine_learning", "scikit_learn", "tensorflow", "intro_ai"]],
+  ["Python, data and AI", ["python_programming", "data_wrangling", "data_science", "streamlit", "machine_learning", "scikit_learn", "tensorflow", "intro_ai"]],
   ["Networking and security", ["networking", "threat_hunting", "malware_analysis"]],
 ];
 

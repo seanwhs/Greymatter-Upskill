@@ -13,8 +13,7 @@ export default function PathsPage() {
       <header className="mb-8">
         <h1 className="text-3xl font-black text-slate-100">🧭 Learning Paths</h1>
         <p className="mt-2 max-w-2xl text-slate-400">
-          Not sure where to start? Five curated routes through the catalog — pick the persona,
-          follow the order, and the platform tracks where you are.
+          Not sure where to start? Pick a goal and start with the first course. Open a path to see every step.
         </p>
       </header>
       <PathsView />

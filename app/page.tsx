@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { ProgressiveCourseGrid } from "@/components/app/progressive-course-grid";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { COURSES } from "@/content";
@@ -10,18 +9,17 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       {/* hero */}
-      <section className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 px-6 py-14 text-center sm:px-12">
+      <section className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 px-6 py-10 text-center sm:px-12">
         <Badge tone="violet">free · FOSS · no signup wall</Badge>
         <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-50 sm:text-5xl">
           Learn. Build. <span className="text-violet-400">Repeat.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-400">
-          Twenty-one courses from math to TensorFlow — every concept runnable in your browser, quizzes
-          that explain themselves, and progress that survives restarts. Guests keep progress
-          locally; accounts keep it forever.
+          Courses in web development, Python, data, AI and security, with quizzes that explain
+          themselves. No signup needed to start.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link href="/courses/math_foundations/py-101"><Button>Start with Math Foundations</Button></Link>
+          <Link href="/courses/math_foundations/mf-101"><Button>Start with Math Foundations</Button></Link>
           <Link href="/paths"><Button variant="ghost">Pick a learning path</Button></Link>
         </div>
         <dl className="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-4 text-center text-sm">
@@ -31,13 +29,25 @@ export default function HomePage() {
         </dl>
       </section>
 
-      {/* course grid */}
+      {/* entry points: the full catalog lives on /courses */}
       <section>
-        <div className="mb-5 flex items-end justify-between">
-          <h2 className="text-2xl font-black text-slate-100">The catalog</h2>
-          <Link className="text-sm text-violet-300 underline" href="/courses">browse all →</Link>
+        <h2 className="mb-4 text-xl font-black text-slate-100">Where do you want to start?</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["math_foundations", "Foundations"],
+            ["html_css_programming", "Web development"],
+            ["python_programming", "Python, data and AI"],
+            ["networking", "Networking and security"],
+          ].map(([id, label]) => (
+            <Link key={id} href={`/courses/${id}`} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 hover:border-violet-500/60">
+              <span className="font-bold text-slate-100">{label}</span>
+              <span className="mt-1 block text-sm text-slate-400">Begin with {COURSES.find((c) => c.id === id)?.title}</span>
+            </Link>
+          ))}
         </div>
-        <ProgressiveCourseGrid subjects={COURSES} />
+        <p className="mt-4 text-sm">
+          <Link className="text-violet-300 underline" href="/courses">Browse all {TOTALS.courses} courses →</Link>
+        </p>
       </section>
 
       {/* pillars */}

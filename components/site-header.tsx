@@ -21,8 +21,6 @@ export function SiteHeader() {
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/courses">Courses</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/paths">Paths</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/playground">Playground</Link>
-          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/math">Math</Link>
-          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/resources">Resources</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/review">Review</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/search">Search</Link>
         </nav>
@@ -57,8 +55,6 @@ export function SiteHeader() {
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/courses">Courses</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/paths">Paths</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/playground">Playground</Link>
-          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/math">Math</Link>
-          <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/resources">Resources</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/review">Review</Link>
           <Link className="rounded-lg px-3 py-1.5 hover:bg-slate-800/70 hover:text-slate-200" href="/search">Search</Link>
         </nav>

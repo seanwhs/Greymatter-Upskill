@@ -17,14 +17,6 @@
   --gm-accent-2: #2dd4bf;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --gm-bg: #f4f6fb;
-    --gm-panel: #ffffff;
-  }
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -48,13 +40,6 @@ body {
   font-family: var(--font-sans);
 }
 
-@media (prefers-color-scheme: light) {
-  body {
-    background: var(--gm-bg);
-    color: #1c2433;
-  }
-}
-
 /* Skip link */
 .skip-link {
   position: absolute;
@@ -75,21 +60,11 @@ body {
   line-height: 1.75;
   color: #cbd3e1;
 }
-@media (prefers-color-scheme: light) {
-  .prose-gm {
-    color: #2a3446;
-  }
-}
 .prose-gm h2 {
   font-size: 1.35rem;
   font-weight: 800;
   color: #f1f4fb;
   margin: 2rem 0 0.75rem;
-}
-@media (prefers-color-scheme: light) {
-  .prose-gm h2 {
-    color: #1a2233;
-  }
 }
 .prose-gm h3 {
   font-size: 1.1rem;
@@ -116,11 +91,6 @@ body {
 .prose-gm strong {
   color: #f1f4fb;
   font-weight: 700;
-}
-@media (prefers-color-scheme: light) {
-  .prose-gm strong {
-    color: #121a28;
-  }
 }
 .prose-gm code {
   font-family: var(--font-mono);

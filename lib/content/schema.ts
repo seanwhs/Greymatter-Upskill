@@ -160,10 +160,10 @@ export const TOTALS = {
 
 /** The frozen inventory — asserted by npm run smoke (docs 09 §7). */
 export const FROZEN_INVENTORY = {
-  courses: 23,
-  units: 92,
-  lessons: 223,
-  quizQuestions: 669,
-  codeBlocks: 125,
-  glossaryTerms: 305,
+  courses: 24,
+  units: 96,
+  lessons: 231,
+  quizQuestions: 693,
+  codeBlocks: 127,
+  glossaryTerms: 317,
 } as const;

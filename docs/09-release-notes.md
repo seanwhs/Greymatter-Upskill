@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to NoSQL (4 units, 8 lessons, 24 quiz questions). Totals: 24 courses, 231 lessons, 693 quiz questions.
+
 Added: Introduction to Data Wrangling (4 units, 8 lessons, 24 quiz questions). Totals: 23 courses, 223 lessons, 669 quiz questions.
 
 Added: Introduction to SQL (4 units, 8 lessons). Reorganised learning paths into seven: Foundations First, Web Development, Python Backend, Data & Machine Learning, AI Explorer, Cybersecurity and The Full Brain. Totals: 22 courses, 215 lessons, 645 quiz questions.

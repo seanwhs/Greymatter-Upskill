@@ -19,12 +19,13 @@ import { SUBJECT as django } from "./django";
 import { SUBJECT as streamlit } from "./streamlit";
 import { SUBJECT as sql } from "./sql";
 import { SUBJECT as data_wrangling } from "./data_wrangling";
+import { SUBJECT as nosql } from "./nosql";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 23 courses, in display order (Foundations First at the front). */
+/** The catalog — 24 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   command_line,
@@ -36,6 +37,7 @@ const BASE_COURSES: Subject[] = [
   streamlit,
   sql,
   data_wrangling,
+  nosql,
   networking,
   databases,
   threat_hunting,

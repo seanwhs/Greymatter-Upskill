@@ -39,6 +39,7 @@ export const PATHS: PathStep[] = [
       "python_programming",
       "sql",
       "databases",
+      "nosql",
       "flask",
       "fastapi",
       "django"
@@ -111,6 +112,7 @@ export const PATHS: PathStep[] = [
       "sql",
       "data_wrangling",
       "databases",
+      "nosql",
       "threat_hunting",
       "malware_analysis"
     ]

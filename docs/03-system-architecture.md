@@ -7,7 +7,7 @@
 
 Three storage realms, one engine:
 
-1. **Content realm — compiled TypeScript.** The 24 courses (~17.8k words, 693 quiz questions, 127 code blocks) live in `content/*.ts` and render as Server Components. They never touch the database, which is why course pages are fast, cacheable, and free.
+1. **Content realm — compiled TypeScript.** The 25 courses (~17.8k words, 717 quiz questions, 129 code blocks) live in `content/*.ts` and render as Server Components. They never touch the database, which is why course pages are fast, cacheable, and free.
 2. **Progress realm — Postgres for the signed-in, `localStorage` for the guest.** One pure engine (`lib/progress/engine.ts`) computes XP/levels/badges/streaks identically over either store.
 3. **Identity realm — Clerk (SaaS).** Clerk authenticates; **we authorize**. Feature code never calls Clerk directly — only `lib/auth.ts` and `middleware.ts` do.
 

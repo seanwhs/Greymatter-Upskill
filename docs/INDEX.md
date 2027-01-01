@@ -14,4 +14,4 @@
 | 08 | [08-user-guide.md](08-user-guide.md) | How to use it: learners' plain-language manual |
 | 09 | [09-release-notes.md](09-release-notes.md) | What shipped: v1.0.0 changes, migration from Streamlit |
 
-**Facts frozen across the suite:** 24 courses · 96 units · 231 lessons · 693 quiz questions · 127 code blocks · ~17.8k words · 317 glossary terms · XP 15/10/3/25 · levels Neuron→Mastermind (0→2000) · 10 badges · 5 paths · Clerk auth (documented deviation) · Vercel Hobby + Neon free.
+**Facts frozen across the suite:** 25 courses · 100 units · 239 lessons · 717 quiz questions · 129 code blocks · ~17.8k words · 329 glossary terms · XP 15/10/3/25 · levels Neuron→Mastermind (0→2000) · 10 badges · 5 paths · Clerk auth (documented deviation) · Vercel Hobby + Neon free.

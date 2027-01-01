@@ -80,6 +80,7 @@ export const PATHS: PathStep[] = [
     "steps": [
       "command_line",
       "how_the_web_works",
+      "appsec",
       "networking",
       "threat_hunting",
       "malware_analysis"
@@ -95,6 +96,7 @@ export const PATHS: PathStep[] = [
       "python_programming",
       "command_line",
       "how_the_web_works",
+      "appsec",
       "html_css_programming",
       "js_programming",
       "react",

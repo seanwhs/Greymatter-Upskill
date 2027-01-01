@@ -87,6 +87,18 @@ export const PATHS: PathStep[] = [
     ]
   },
   {
+    "id": "devops",
+    "title": "DevOps",
+    "icon": "♾️",
+    "blurb": "From the command line to shipping and running software.",
+    "steps": [
+      "command_line",
+      "how_the_web_works",
+      "python_programming",
+      "devops"
+    ]
+  },
+  {
     "id": "full_brain",
     "title": "The Full Brain 🧠",
     "icon": "🧠",
@@ -94,6 +106,7 @@ export const PATHS: PathStep[] = [
     "steps": [
       "math_foundations",
       "python_programming",
+      "devops",
       "command_line",
       "how_the_web_works",
       "appsec",

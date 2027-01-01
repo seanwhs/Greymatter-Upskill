@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to DevOps (4 units, 8 lessons, 24 quiz questions). Totals: 26 courses, 247 lessons, 741 quiz questions.
+
 Added: Introduction to Application Security (4 units, 8 lessons, 24 quiz questions). Totals: 25 courses, 239 lessons, 717 quiz questions.
 
 Added: Introduction to NoSQL (4 units, 8 lessons, 24 quiz questions). Totals: 24 courses, 231 lessons, 693 quiz questions.

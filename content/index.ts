@@ -21,12 +21,13 @@ import { SUBJECT as sql } from "./sql";
 import { SUBJECT as data_wrangling } from "./data_wrangling";
 import { SUBJECT as nosql } from "./nosql";
 import { SUBJECT as appsec } from "./appsec";
+import { SUBJECT as devops } from "./devops";
 import { SUBJECT as networking } from "./networking";
 import { SUBJECT as databases } from "./databases";
 import { SUBJECT as threat_hunting } from "./threat_hunting";
 import { SUBJECT as malware_analysis } from "./malware_analysis";
 
-/** The catalog — 25 courses, in display order (Foundations First at the front). */
+/** The catalog — 26 courses, in display order (Foundations First at the front). */
 const BASE_COURSES: Subject[] = [
   how_the_web_works,
   command_line,
@@ -40,6 +41,7 @@ const BASE_COURSES: Subject[] = [
   data_wrangling,
   nosql,
   appsec,
+  devops,
   networking,
   databases,
   threat_hunting,

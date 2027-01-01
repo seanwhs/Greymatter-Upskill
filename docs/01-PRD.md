@@ -13,9 +13,9 @@ lesson**. This version re-platforms the original Streamlit application onto **Ne
 signed-in learners keep it in Postgres), deployable **entirely on free tiers** (Vercel
 Hobby + Neon Postgres + Clerk auth), and maintainable by a single author.
 
-The catalog is carried over from the Streamlit build in full: **25 courses · 100 units ·
-239 lessons · 717 quiz questions · 129 code blocks · ~17,800 words of lesson body ·
-329 glossary terms**, migrated programmatically from Python dicts into typed TypeScript
+The catalog is carried over from the Streamlit build in full: **26 courses · 104 units ·
+247 lessons · 741 quiz questions · 130 code blocks · ~17,800 words of lesson body ·
+341 glossary terms**, migrated programmatically from Python dicts into typed TypeScript
 modules validated by a Zod contract.
 
 > **Documented deviation.** The original brief mandates FOSS auth ("no Clerk"). After
@@ -67,7 +67,7 @@ past one concurrent user's session state.
 |---|---|---|---|
 | **Dana, the guest** (16, first code class behind her) | Lands from a search result; wary of signups | Try a lesson + playground instantly; lose nothing if she leaves | Completes 5 lessons, keeps progress in the browser, migrates it when she finally signs up |
 | **Ravi, the returning learner** (24, commuting) | Signed-in on two devices | Same progress on phone and laptop; streak motivation | XP/streak/certificates identical across devices; can export a JSON backup |
-| **Sam, the author** (owner; also the admin) | Maintains 25 courses solo | Safe content edits; catches mistakes before deploy; zero-cost ops | `npm run validate` blocks bad schema; deploy is `git push`; user admin lives in Clerk's dashboard |
+| **Sam, the author** (owner; also the admin) | Maintains 26 courses solo | Safe content edits; catches mistakes before deploy; zero-cost ops | `npm run validate` blocks bad schema; deploy is `git push`; user admin lives in Clerk's dashboard |
 
 ## 5. Product pillars
 
@@ -86,7 +86,7 @@ past one concurrent user's session state.
 | JavaScript: Making the Web Move | 4 | 12 | 36 | 15 | 14 | 1,742 |
 | Introduction to Data Science | 4 | 11 | 33 | 12 | 14 | 2,157 |
 | Introduction to Machine Learning | 4 | 12 | 36 | 12 | 15 | 2,444 |
-| Introduction to AI | 4 | 10 | 30 | 4 | 15 | 2,239 |
+| Introduction to AI | 4 | 10 | 30 | 4 | 15 | 2,247 |
 | Introduction to SciKit-Learn | 4 | 11 | 33 | 11 | 14 | 2,181 |
 | Introduction to TensorFlow | 4 | 12 | 36 | 12 | 15 | 2,233 |
 | **Total** | **36** | **102** | **306** | **101** | **137** | **~17,800** |
@@ -130,7 +130,7 @@ On first sign-in, the client posts its localStorage snapshot to `/api/progress/i
 Client-side Canvas rendering (1600×1000 PNG, same design language as the legacy Pillow certificate) with the learner's chosen display name; issued only when all course lessons + capstone are complete (verified server-side); each issue records a random verification code; public `/certificates/[code]` page verifies authenticity.
 
 ### F9 · Learning paths
-Seven curated orderings (§6) rendered with per-step progress; each path answers "what next" for its persona.
+Eight curated orderings (§6) rendered with per-step progress; each path answers "what next" for its persona.
 
 ### F10 · Resources hub
 Per-course glossaries and cheatsheets in one browsable place, with search-by-term.
@@ -194,4 +194,5 @@ The FOSS story (and the auth deviation), credits to the open-source stack, licen
 - **Data & Machine Learning**: Python Programming → Introduction to SQL → Introduction to Data Wrangling → Introduction to Data Science → Streamlit → Introduction to Machine Learning → Introduction to SciKit-Learn → Introduction to TensorFlow
 - **AI Explorer**: Introduction to AI → Introduction to Machine Learning → Introduction to SciKit-Learn
 - **Cybersecurity**: Introduction to Command Line → How the Web Works → Introduction to Application Security → Introduction to Networking → Introduction to Threat Hunting → Introduction to Malware Analysis
+- **DevOps**: Introduction to Command Line → How the Web Works → Python Programming → Introduction to DevOps
 - **The Full Brain**: every course.

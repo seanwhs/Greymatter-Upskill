@@ -1,11 +1,11 @@
 # 🧠 Greymatter Upskill
 
-**Learn. Build. Repeat.** A free, FOSS learning platform: 25 courses (math → Python →
+**Learn. Build. Repeat.** A free, FOSS learning platform: 26 courses (math → Python →
 web → data → ML → AI → TensorFlow) with runnable code in every lesson, browser
 playgrounds, deterministic math practice, durable progress, and verifiable certificates.
 
-The Next.js re-platform of the original Streamlit app — same catalog (239 lessons,
-717 quiz questions, 129 code blocks, ~17.8k words), same XP economy (15/10/3/25),
+The Next.js re-platform of the original Streamlit app — same catalog (247 lessons,
+741 quiz questions, 130 code blocks, ~17.8k words), same XP economy (15/10/3/25),
 same levels and badges — now with durable progress (guest localStorage / member
 Postgres), real accounts, and server-verified certificate codes.
 

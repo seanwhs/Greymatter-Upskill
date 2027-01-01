@@ -11,7 +11,7 @@ Every contract rule, exit non-zero with named violations, runs in CI before depl
 
 ### Gate 2 — `npm run smoke` (the platform's self-check)
 ```
-✓ 25 courses · 100 units · 239 lessons · 717 quiz questions · 129 code blocks · 329 glossary terms
+✓ 26 courses · 104 units · 247 lessons · 741 quiz questions · 130 code blocks · 341 glossary terms
 ✓ XP identity: xp == 15L + 10Q + 3M + 25C for all fabricated profiles
 ✓ Merge fixpoint: import(snapshot) twice → no-op
 ✓ Level walk: every XP boundary maps to the right level

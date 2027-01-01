@@ -8,7 +8,7 @@ Open the site → pick a course card → read the first lesson → press **Run**
 
 **Where to start?**
 - Curious about AI → **AI Explorer** or **Data & Machine Learning**.
-- Want everything → **The Full Brain 🧠** (all 26 courses in dependency order).
+- Want everything → **The Full Brain 🧠** (all 27 courses in dependency order).
 
 ## 2. Courses & lessons
 - Every course has units → lessons. A lesson has objectives, a short readable body, runnable code, key points, practice challenges, and a 3-question quiz.
@@ -88,6 +88,6 @@ Some lessons open with a diagram. It starts paused. Use Play, Back, Next and Res
 - **Python Backend**: Python Programming → Introduction to SQL → Introduction to Databases → Introduction to NoSQL → Flask → FastAPI → Django
 - **Data & Machine Learning**: Python Programming → Introduction to SQL → Introduction to Data Wrangling → Introduction to Data Science → Streamlit → Introduction to Machine Learning → Introduction to SciKit-Learn → Introduction to TensorFlow
 - **AI Explorer**: Introduction to AI → Introduction to Machine Learning → Introduction to SciKit-Learn
-- **Cybersecurity**: Introduction to Command Line → How the Web Works → Introduction to Application Security → Introduction to Networking → Introduction to Threat Hunting → Introduction to Malware Analysis
-- **DevOps**: Introduction to Command Line → How the Web Works → Python Programming → Introduction to DevOps
+- **Cybersecurity**: Introduction to Command Line → How the Web Works → Introduction to Application Security → Introduction to Networking → Introduction to Threat Hunting → Introduction to Malware Analysis → Introduction to DevSecOps
+- **DevOps**: Introduction to Command Line → How the Web Works → Python Programming → Introduction to DevOps → Introduction to DevSecOps
 - **The Full Brain**: every course.

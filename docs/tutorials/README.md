@@ -20,6 +20,6 @@
 | [13](13-auth-database-and-deployment.md) | Auth, Database, and Deployment | Live on Vercel + Neon + Clerk |
 | [14](14-testing-validation-and-release.md) | Testing, Validation, and Release | The release gate, rehearsed |
 
-**Frozen facts used everywhere:** 26 courses · 104 units · 247 lessons · 741 quiz questions · 130 code blocks · ~17.8k words · 341 glossary terms · XP 15/10/3/25 · levels Neuron 0 → Mastermind 2000 · 10 badges · 5 paths · Clerk auth (documented deviation, ADR-004).
+**Frozen facts used everywhere:** 27 courses · 108 units · 255 lessons · 765 quiz questions · 131 code blocks · ~17.8k words · 353 glossary terms · XP 15/10/3/25 · levels Neuron 0 → Mastermind 2000 · 10 badges · 5 paths · Clerk auth (documented deviation, ADR-004).
 
 - [15. Animated diagrams](15-animated-diagrams.md)

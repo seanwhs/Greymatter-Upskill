@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Added: Introduction to DevSecOps (4 units, 8 lessons, 24 quiz questions). Totals: 27 courses, 255 lessons, 765 quiz questions.
+
 Added: Introduction to DevOps (4 units, 8 lessons, 24 quiz questions). Totals: 26 courses, 247 lessons, 741 quiz questions.
 
 Added: Introduction to Application Security (4 units, 8 lessons, 24 quiz questions). Totals: 25 courses, 239 lessons, 717 quiz questions.

@@ -83,7 +83,8 @@ export const PATHS: PathStep[] = [
       "appsec",
       "networking",
       "threat_hunting",
-      "malware_analysis"
+      "malware_analysis",
+      "devsecops"
     ]
   },
   {
@@ -95,7 +96,8 @@ export const PATHS: PathStep[] = [
       "command_line",
       "how_the_web_works",
       "python_programming",
-      "devops"
+      "devops",
+      "devsecops"
     ]
   },
   {
@@ -107,6 +109,7 @@ export const PATHS: PathStep[] = [
       "math_foundations",
       "python_programming",
       "devops",
+      "devsecops",
       "command_line",
       "how_the_web_works",
       "appsec",

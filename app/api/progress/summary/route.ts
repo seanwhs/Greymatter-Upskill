@@ -15,6 +15,8 @@ export const GET = withAuth({ limit: 120, windowMs: 60_000 }, async (userId) => 
     quizzes: Object.fromEntries([...server.quizzes].map((id) => [id, true as const])),
     math: server.mathCount,
     playRuns: server.playRuns,
+    games: server.gamesCount,
+    drill: { last: server.drillLast, days: server.drillDays },
     streak: { last: "", days: server.streakDays },
   };
   const perCourse = Object.fromEntries(

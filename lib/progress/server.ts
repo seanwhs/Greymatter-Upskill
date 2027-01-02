@@ -29,6 +29,9 @@ export async function serverProgressState(userId: string): Promise<ServerProgres
     quizzes: new Set(quizzes.map((r) => r.quizId)),
     mathCount: s?.mathCount ?? 0,
     playRuns: s?.playRuns ?? 0,
+    gamesCount: s?.gamesCount ?? 0,
+    drillDays: s?.drillDays ?? 0,
+    drillLast: s?.drillLastDate ?? "",
     streakDays: s?.streakDays ?? 0,
   };
 }
@@ -121,6 +124,71 @@ export async function addPlayRunServer(userId: string): Promise<number> {
   return row?.playRuns ?? 0;
 }
 
+/** Arcade wins: +5 XP each, clamped per request; counter-based like math. */
+export async function addGamesServer(userId: string, wins: number): Promise<number> {
+  await ensureProfile(userId);
+  await db
+    .insert(userStats)
+    .values({ userId, xp: XP.game * wins, gamesCount: wins })
+    .onConflictDoUpdate({
+      target: userStats.userId,
+      set: {
+        xp: sql`${userStats.xp} + ${XP.game * wins}`,
+        gamesCount: sql`${userStats.gamesCount} + ${wins}`,
+        updatedAt: new Date(),
+      },
+    });
+  return XP.game * wins;
+}
+
+/**
+ * The Daily Drill: server-clock authoritative, once per calendar day.
+ * Returns 0 when the drill was already done today (idempotent), else 5.
+ */
+export async function completeDailyDrillServer(userId: string): Promise<number> {
+  await ensureProfile(userId);
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .select({ drillLast: userStats.drillLastDate, drillDays: userStats.drillDays })
+      .from(userStats)
+      .where(eq(userStats.userId, userId))
+      .for("update");
+    if (row?.drillLast && String(row.drillLast) === todayISODate()) return 0;
+    const days =
+      row?.drillLast && String(row.drillLast) === yesterdayISODate() ? (row?.drillDays ?? 0) + 1 : 1;
+    await tx
+      .insert(userStats)
+      .values({
+        userId,
+        xp: XP.game,
+        gamesCount: 1,
+        drillDays: days,
+        drillLastDate: todayISODate(),
+      })
+      .onConflictDoUpdate({
+        target: userStats.userId,
+        set: {
+          xp: sql`${userStats.xp} + ${XP.game}`,
+          gamesCount: sql`${userStats.gamesCount} + 1`,
+          drillDays: days,
+          drillLastDate: todayISODate(),
+          updatedAt: new Date(),
+        },
+      });
+    return XP.game;
+  });
+}
+
+/** ISO yyyy-mm-dd on the server's clock (UTC date — consistent with `date` columns). */
+function todayISODate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+function yesterdayISODate(): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
 /** Guest snapshot merge — applies planMerge in one transaction; idempotent. */
 export async function mergeSnapshotServer(userId: string, rawGuest: unknown): Promise<MergePlan["report"]> {
   const guest = normalizeSnapshot(rawGuest);
@@ -148,7 +216,10 @@ export async function mergeSnapshotServer(userId: string, rawGuest: unknown): Pr
     }
 
     xpDelta += XP.math * plan.mathDelta; // math counter merge also carries XP parity
-    if (xpDelta !== 0 || plan.mergedStreakDays !== server.streakDays) {
+    xpDelta += XP.game * plan.gamesDelta; // same parity for arcade wins
+    const drillMoved =
+      plan.mergedDrillDays !== server.drillDays || plan.mergedDrillLast !== server.drillLast;
+    if (xpDelta !== 0 || plan.mergedStreakDays !== server.streakDays || drillMoved) {
       await tx
         .insert(userStats)
         .values({
@@ -156,6 +227,9 @@ export async function mergeSnapshotServer(userId: string, rawGuest: unknown): Pr
           xp: xpDelta,
           mathCount: plan.mathDelta,
           playRuns: plan.playDelta,
+          gamesCount: plan.gamesDelta,
+          drillDays: plan.mergedDrillDays,
+          drillLastDate: plan.mergedDrillLast || null,
           streakDays: plan.mergedStreakDays,
         })
         .onConflictDoUpdate({
@@ -164,6 +238,12 @@ export async function mergeSnapshotServer(userId: string, rawGuest: unknown): Pr
             xp: sql`${userStats.xp} + ${xpDelta}`,
             mathCount: sql`GREATEST(${userStats.mathCount}, ${server.mathCount} + ${plan.mathDelta})`,
             playRuns: sql`GREATEST(${userStats.playRuns}, ${server.playRuns} + ${plan.playDelta})`,
+            gamesCount: sql`GREATEST(${userStats.gamesCount}, ${server.gamesCount} + ${plan.gamesDelta})`,
+            drillDays: sql`GREATEST(${userStats.drillDays}, ${plan.mergedDrillDays})`,
+            // '' means "never drilled" — keep the existing column rather than
+            // casting an empty string to a date
+            drillLastDate: sql`CASE WHEN ${plan.mergedDrillLast} = '' THEN ${userStats.drillLastDate}
+                                 ELSE GREATEST(COALESCE(${userStats.drillLastDate}, ''), ${plan.mergedDrillLast}) END`,
             streakDays: sql`GREATEST(${userStats.streakDays}, ${plan.mergedStreakDays})`,
             updatedAt: new Date(),
           },

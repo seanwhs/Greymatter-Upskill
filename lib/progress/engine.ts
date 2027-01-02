@@ -5,7 +5,7 @@
  * and streak rules are frozen from the legacy app.
  *
  * Invariants (asserted by npm run smoke):
- *   xp == 15·lessons + 25·capstones + 10·quizzes + 3·math
+ *   xp == 15·lessons + 25·capstones + 10·quizzes + 3·math + 5·games
  *   completing twice never double-awards
  */
 
@@ -15,10 +15,12 @@ export type Snapshot = {
   quizzes: Record<string, true>; // quiz ids: "<lessonId>:quiz"
   math: number;
   playRuns: number;
+  games: number; // arcade wins + daily drills (v2.0)
+  drill: { last: string; days: number }; // daily-drill streak (v2.0)
   streak: { last: string; days: number };
 };
 
-export const XP = { lesson: 15, quiz: 10, math: 3, capstone: 25 } as const;
+export const XP = { lesson: 15, quiz: 10, math: 3, capstone: 25, game: 5 } as const;
 
 export const LEVELS = [
   { at: 0, name: "Neuron", icon: "🧠" },
@@ -28,6 +30,8 @@ export const LEVELS = [
   { at: 900, name: "Hemisphere", icon: "🚀" },
   { at: 1400, name: "Polymath", icon: "🌟" },
   { at: 2000, name: "Mastermind", icon: "👑" },
+  { at: 2800, name: "Oracle", icon: "🔮" },
+  { at: 4000, name: "Singularity", icon: "🌌" },
 ] as const;
 
 export type Level = (typeof LEVELS)[number];
@@ -43,12 +47,25 @@ export const BADGES = [
   ["play-1", "Hello, World", "🧪", "Run code in the Playground"],
   ["streak-3", "On a Roll", "🔥", "Study 3 days in a row"],
   ["level-4", "Cortex Online", "🧩", "Reach level Cortex (500 XP)"],
+  // v2.0 — arcade, drill, capstones, breadth
+  ["capstone-1", "Finisher", "🏁", "Claim your first course capstone"],
+  ["game-1", "Arcade Rookie", "🕹️", "Win your first arcade game"],
+  ["game-10", "Arcade Regular", "🎮", "Win 10 arcade games"],
+  ["game-40", "Quarters Champion", "👾", "Win 40 arcade games"],
+  ["drill-1", "Daily Spark", "⚡", "Complete your first Daily Drill"],
+  ["drill-7", "Drill Sergeant", "🔁", "Keep a 7-day drill streak"],
+  ["polyglot-4", "Polyglot", "🌍", "Complete lessons in 4 different courses"],
+  ["level-7", "Mastermind Online", "👑", "Reach level Mastermind (2000 XP)"],
 ] as const;
 
 export type BadgeId = (typeof BADGES)[number][0];
 
 export function emptySnapshot(): Snapshot {
-  return { xp: 0, completed: {}, quizzes: {}, math: 0, playRuns: 0, streak: { last: "", days: 0 } };
+  return {
+    xp: 0, completed: {}, quizzes: {}, math: 0, playRuns: 0, games: 0,
+    drill: { last: "", days: 0 },
+    streak: { last: "", days: 0 },
+  };
 }
 
 // ---------- dates (ISO yyyy-mm-dd, local) ----------
@@ -114,6 +131,27 @@ export function addPlayRun(s: Snapshot): Snapshot {
   return { ...s, playRuns: s.playRuns + 1 };
 }
 
+/** Arcade wins (+ drill completions) — v2.0. One grant per win, idempotent by count. */
+export function addGames(s: Snapshot, n: number): Snapshot {
+  if (n <= 0) return s;
+  return withStreak({ ...s, games: s.games + n, xp: s.xp + XP.game * n });
+}
+
+/**
+ * The Daily Drill — +5 XP once per calendar day (drill streak mirrors the study
+ * streak rule). Idempotent within a day by shape.
+ */
+export function completeDailyDrill(s: Snapshot, today = todayISO()): Snapshot {
+  if (s.drill.last === today) return s;
+  const days = s.drill.last === shiftISO(today, -1) ? s.drill.days + 1 : 1;
+  return withStreak({
+    ...s,
+    drill: { last: today, days },
+    games: s.games + 1,
+    xp: s.xp + XP.game,
+  });
+}
+
 // ---------- derived (never stored) ----------
 
 export function lessonCount(s: Snapshot): number {
@@ -128,7 +166,9 @@ export function quizCount(s: Snapshot): number {
   return Object.keys(s.quizzes).length;
 }
 
-export function earnedBadges(s: Snapshot): Set<string> {
+export type BadgeContext = { distinctCourses?: number };
+
+export function earnedBadges(s: Snapshot, ctx: BadgeContext = {}): Set<string> {
   const nL = lessonCount(s);
   const nQ = quizCount(s);
   const checks: Record<string, boolean> = {
@@ -142,6 +182,15 @@ export function earnedBadges(s: Snapshot): Set<string> {
     "play-1": s.playRuns >= 1,
     "streak-3": s.streak.days >= 3,
     "level-4": s.xp >= 500,
+    // v2.0
+    "capstone-1": capstoneCount(s) >= 1,
+    "game-1": s.games >= 1,
+    "game-10": s.games >= 10,
+    "game-40": s.games >= 40,
+    "drill-1": s.drill.days >= 1,
+    "drill-7": s.drill.days >= 7,
+    "polyglot-4": (ctx.distinctCourses ?? 0) >= 4,
+    "level-7": s.xp >= 2000,
   };
   return new Set(BADGES.filter(([id]) => checks[id]).map(([id]) => id));
 }
@@ -164,6 +213,8 @@ export type Summary = {
   streak: Snapshot["streak"];
   math: number;
   playRuns: number;
+  games: number;
+  drill: Snapshot["drill"];
   lessonCount: number;
   quizCount: number;
 };
@@ -183,6 +234,8 @@ export function summarize(s: Snapshot): Summary {
     streak: s.streak,
     math: s.math,
     playRuns: s.playRuns,
+    games: s.games,
+    drill: s.drill,
     lessonCount: lessonCount(s),
     quizCount: quizCount(s),
   };
@@ -190,7 +243,7 @@ export function summarize(s: Snapshot): Summary {
 
 /**
  * XP identity — must hold for every snapshot in every store:
- *   xp == 15·lessons + 25·capstones + 10·quizzes + 3·math
+ *   xp == 15·lessons + 25·capstones + 10·quizzes + 3·math + 5·games
  */
 export function xpIdentityHolds(s: Snapshot): boolean {
   return (
@@ -198,7 +251,8 @@ export function xpIdentityHolds(s: Snapshot): boolean {
     XP.lesson * lessonCount(s) +
       XP.capstone * capstoneCount(s) +
       XP.quiz * quizCount(s) +
-      XP.math * s.math
+      XP.math * s.math +
+      XP.game * s.games
   );
 }
 
@@ -215,6 +269,14 @@ export function normalizeSnapshot(raw: unknown): Snapshot {
     quizzes: plainRecord(r.quizzes) as Record<string, true>,
     math: Number.isFinite(r.math) ? Number(r.math) : 0,
     playRuns: Number.isFinite(r.play_runs) ? Number(r.play_runs) : Number.isFinite(r.playRuns) ? Number(r.playRuns) : 0,
+    games: Number.isFinite(r.games) ? Number(r.games) : 0,
+    drill:
+      r.drill && typeof r.drill === "object"
+        ? {
+            last: typeof (r.drill as Record<string, unknown>).last === "string" ? String((r.drill as Record<string, unknown>).last) : "",
+            days: Number.isFinite((r.drill as Record<string, unknown>).days) ? Number((r.drill as Record<string, unknown>).days) : 0,
+          }
+        : { last: "", days: 0 },
     streak:
       r.streak && typeof r.streak === "object"
         ? {

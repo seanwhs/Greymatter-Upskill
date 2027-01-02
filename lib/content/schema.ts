@@ -161,10 +161,10 @@ export const TOTALS = {
 
 /** The frozen inventory — asserted by npm run validate when it disagrees with content. */
 export const FROZEN_INVENTORY = {
-  courses: 34,
-  units: 136,
-  lessons: 311,
-  quizQuestions: 933,
-  codeBlocks: 202,
-  glossaryTerms: 493,
+  courses: 40,
+  units: 160,
+  lessons: 396,
+  quizQuestions: 1188,
+  codeBlocks: 269,
+  glossaryTerms: 625,
 } as const;

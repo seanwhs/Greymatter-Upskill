@@ -1,14 +1,22 @@
 # 🧠 Greymatter Upskill
 
-**Learn. Build. Repeat.** A free learning platform: **34 courses** (math → Python → web → data →
-ML → AI → GenAI → security) with runnable code in every lesson, browser playgrounds, deterministic
-math practice, durable progress, a day/night reading theme, **13 curated learning paths** with
-click-through syllabuses, and verifiable certificates.
+**Learn. Build. Repeat.** A free learning platform: **40 courses** (math → Python → algorithms →
+web → system design → containers → Kubernetes → Linux → data → ML → AI → LLM engineering →
+security) with runnable code in every lesson, browser playgrounds, deterministic math practice,
+durable progress, a day/night reading theme, **14 curated learning paths** with click-through
+syllabuses, an **8-game arcade**, a date-seeded **daily drill**, a **⌘K command palette**, and
+verifiable certificates.
 
-The Next.js re-platform of the original Streamlit app — now expanded to **311 lessons,
-933 quiz questions, 202 code blocks, 493 glossary terms** — same XP economy (15/10/3/25),
-same levels and badges — durable progress (guest localStorage / member Postgres), real accounts,
+The Next.js re-platform of the original Streamlit app — now expanded to **396 lessons,
+1,188 quiz questions, 269 code blocks, 625 glossary terms** — XP economy now
+**15/10/3/25/5** (lesson/quiz/math/capstone/game-win) with nine levels up to Singularity and
+18 badges — durable progress (guest localStorage / member Postgres), real accounts,
 server-verified certificate codes, **and a one-command static build for GitHub Pages**.
+
+New in v2.0: six new courses (🧮 Algorithms, 🏗️ System Design, 🐳 Docker, ☸️ Kubernetes,
+🐧 Linux Administration, 🦜 LLM Engineering), a deep-dive lesson closing **every** course, the
+🕹️ Arcade, the ⚡ Daily Drill (the same 10 questions for everyone, each day), the ⌘K palette,
+the 📖 Glossary hub, and a fully extended validator/smoke/test contract.
 
 > **Documentation:** see `docs/INDEX.md` (PRD, SRS, architecture guides, admin/user
 > guides, release notes), `docs/tutorials/` (15-part build series), and
@@ -86,13 +94,14 @@ npm run build:pages            # writes ./out (server auth/APIs auto-stashed for
 | `npm run lesson-ids` | regenerates `content/lesson-ids.ts` from the catalog |
 | `npm run build:pages` | one-command static export to `./out` for GitHub Pages (guest mode) |
 | `npm run content:convert` | regenerates `content/*.ts` from `_legacy-streamlit/` (idempotent) |
-| `npm run build` | production build (102 statically prerendered lesson routes) |
+| `npm run index` | regenerates `public/gm-index.json` — the palette's lazy lesson index |
+| `npm run build` | production build (436 statically prerendered lesson + capstone routes) |
 
 ## Repository layout
 
 ```
 app/           routes + API handlers        components/   ui primitives + islands
-content/       9 typed course modules (generated) + contract doc
+content/       40 typed course modules + deep dives + arcade banks + contract doc
 lib/           schema · progress engine/stores · math engine · playground docs · auth boundary
 db/            drizzle schema + forward-only SQL migrations
 scripts/       convert_content.py · validate-content.ts · smoke.ts · migrate.ts

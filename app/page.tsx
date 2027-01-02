@@ -23,13 +23,15 @@ export default function HomePage() {
             Learn. Build. <span className="bg-gradient-to-r from-violet-400 to-teal-300 bg-clip-text text-transparent">Repeat.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
-            {TOTALS.courses} courses across web, Python, data, AI and security — {TOTALS.lessons} short
+            {TOTALS.courses} courses across web, Python, data, AI, cloud and security — {TOTALS.lessons} short
             lessons, {TOTALS.codeBlocks} in-browser code labs, {TOTALS.quizQuestions} quiz questions that
-            explain themselves, and {PATHS.length} curated paths that decide the order for you.
+            explain themselves, an <strong className="text-slate-200">8-game arcade</strong>, a daily
+            drill, and {PATHS.length} curated paths that decide the order for you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/paths"><Button>Follow a learning path 🧭</Button></Link>
-            <Link href="/courses/command_line/cli-101"><Button variant="ghost">Try a lesson first</Button></Link>
+            <Link href="/drill"><Button variant="ghost">Play the Daily Drill ⚡</Button></Link>
+            <Link href="/arcade"><Button variant="ghost">Enter the arcade 🕹️</Button></Link>
           </div>
           <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 text-center sm:grid-cols-5">
             {[
@@ -102,6 +104,10 @@ export default function HomePage() {
           <Pillar icon="🏅" title="Certificates that verify">
             Finish a course and claim a certificate with a public verification code anyone can
             check at /certificates/&lt;code&gt;. Spaced review keeps it stuck in long-term memory.
+          </Pillar>
+          <Pillar icon="🕹️" title="Practice that plays back">
+            The Arcade and the date-seeded Daily Drill turn revision into a habit — wins pay
+            +5 XP through the same engine as lessons and quizzes.
           </Pillar>
         </div>
       </section>

@@ -20,6 +20,9 @@ export type ServerProgressState = {
   quizzes: Set<string>; // quiz ids
   mathCount: number;
   playRuns: number;
+  gamesCount: number; // v2.0
+  drillDays: number; // v2.0
+  drillLast: string; // v2.0 — ISO date, "" when never
   streakDays: number;
 };
 
@@ -28,11 +31,15 @@ export type MergePlan = {
   quizzesToInsert: string[];
   mathDelta: number; // max(local, server) − server (≥ 0)
   playDelta: number;
+  gamesDelta: number; // v2.0
+  mergedDrillDays: number; // v2.0
+  mergedDrillLast: string; // v2.0 — ISO date
   mergedStreakDays: number;
   report: {
     lessonsMoved: number;
     quizzesMoved: number;
     mathMoved: number;
+    gamesMoved: number;
     xpMoved: number;
   };
 };
@@ -47,23 +54,34 @@ export function planMerge(server: ServerProgressState, guest: Snapshot): MergePl
 
   const nLessons = lessonsToInsert.filter((id) => !id.endsWith("-capstone")).length;
   const nCapstones = lessonsToInsert.filter((id) => id.endsWith("-capstone")).length;
-  const xpMoved =
-    XP.lesson * nLessons + XP.capstone * nCapstones + XP.quiz * quizzesToInsert.length;
 
   const mathDelta = Math.max(0, guest.math - server.mathCount);
   const playDelta = Math.max(0, guest.playRuns - server.playRuns);
+  const gamesDelta = Math.max(0, guest.games - server.gamesCount);
   const mergedStreakDays = Math.max(server.streakDays, guest.streak.days);
+  // ISO yyyy-mm-dd strings compare lexicographically — max = the more recent day
+  const mergedDrillLast = guest.drill.last > server.drillLast ? guest.drill.last : server.drillLast;
+  const mergedDrillDays = Math.max(server.drillDays, guest.drill.days);
+  const xpMoved =
+    XP.lesson * nLessons +
+    XP.capstone * nCapstones +
+    XP.quiz * quizzesToInsert.length +
+    XP.game * gamesDelta;
 
   return {
     lessonsToInsert,
     quizzesToInsert,
     mathDelta,
     playDelta,
+    gamesDelta,
+    mergedDrillDays,
+    mergedDrillLast,
     mergedStreakDays,
     report: {
       lessonsMoved: lessonsToInsert.length,
       quizzesMoved: quizzesToInsert.length,
       mathMoved: mathDelta,
+      gamesMoved: gamesDelta,
       xpMoved,
     },
   };

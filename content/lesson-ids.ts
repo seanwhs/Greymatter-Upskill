@@ -25,6 +25,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "sp-302",
     "sp-401",
     "sp-402",
+    "sp-901",
     "spreadsheets-capstone"
   ],
   "command_line": [
@@ -36,6 +37,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "cli-302",
     "cli-401",
     "cli-402",
+    "cli-901",
     "command_line-capstone"
   ],
   "how_the_web_works": [
@@ -47,6 +49,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "web-302",
     "web-401",
     "web-402",
+    "web-901",
     "how_the_web_works-capstone"
   ],
   "git": [
@@ -58,6 +61,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "git-302",
     "git-401",
     "git-402",
+    "git-901",
     "git-capstone"
   ],
   "python_programming": [
@@ -75,6 +79,20 @@ export const LESSON_IDS: Record<string, string[]> = {
     "py-403",
     "py-901",
     "python_programming-capstone"
+  ],
+  "algorithms": [
+    "alg-101",
+    "alg-102",
+    "alg-201",
+    "alg-202",
+    "alg-203",
+    "alg-301",
+    "alg-302",
+    "alg-303",
+    "alg-401",
+    "alg-402",
+    "alg-901",
+    "algorithms-capstone"
   ],
   "html_css_programming": [
     "hc-101",
@@ -116,7 +134,24 @@ export const LESSON_IDS: Record<string, string[]> = {
     "ts-302",
     "ts-401",
     "ts-402",
+    "ts-901",
     "typescript-capstone"
+  ],
+  "system_design": [
+    "sd-101",
+    "sd-102",
+    "sd-103",
+    "sd-201",
+    "sd-202",
+    "sd-203",
+    "sd-301",
+    "sd-302",
+    "sd-303",
+    "sd-401",
+    "sd-402",
+    "sd-403",
+    "sd-901",
+    "system_design-capstone"
   ],
   "react": [
     "react-101",
@@ -127,6 +162,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "react-302",
     "react-401",
     "react-402",
+    "react-901",
     "react-capstone"
   ],
   "nextjs": [
@@ -138,6 +174,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "next-302",
     "next-401",
     "next-402",
+    "next-901",
     "nextjs-capstone"
   ],
   "flask": [
@@ -149,6 +186,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "flask-302",
     "flask-401",
     "flask-402",
+    "flask-901",
     "flask-capstone"
   ],
   "fastapi": [
@@ -160,6 +198,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "fast-302",
     "fast-401",
     "fast-402",
+    "fast-901",
     "fastapi-capstone"
   ],
   "django": [
@@ -171,6 +210,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "dj-302",
     "dj-401",
     "dj-402",
+    "dj-901",
     "django-capstone"
   ],
   "streamlit": [
@@ -182,6 +222,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "st-302",
     "st-401",
     "st-402",
+    "st-901",
     "streamlit-capstone"
   ],
   "sql": [
@@ -193,6 +234,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "sql-302",
     "sql-401",
     "sql-402",
+    "sql-901",
     "sql-capstone"
   ],
   "data_wrangling": [
@@ -204,6 +246,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "dw-302",
     "dw-401",
     "dw-402",
+    "dw-901",
     "data_wrangling-capstone"
   ],
   "databases": [
@@ -215,6 +258,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "db-302",
     "db-401",
     "db-402",
+    "db-901",
     "databases-capstone"
   ],
   "nosql": [
@@ -226,6 +270,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "nq-302",
     "nq-401",
     "nq-402",
+    "nq-901",
     "nosql-capstone"
   ],
   "data_science": [
@@ -313,7 +358,20 @@ export const LESSON_IDS: Record<string, string[]> = {
     "gen-302",
     "gen-401",
     "gen-402",
+    "gen-901",
     "genai-capstone"
+  ],
+  "llm_engineering": [
+    "llm-101",
+    "llm-102",
+    "llm-201",
+    "llm-202",
+    "llm-301",
+    "llm-302",
+    "llm-401",
+    "llm-402",
+    "llm-901",
+    "llm_engineering-capstone"
   ],
   "prompt_engineering": [
     "pe-101",
@@ -324,6 +382,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "pe-302",
     "pe-401",
     "pe-402",
+    "pe-901",
     "prompt_engineering-capstone"
   ],
   "cloud_computing": [
@@ -335,7 +394,44 @@ export const LESSON_IDS: Record<string, string[]> = {
     "cc-302",
     "cc-401",
     "cc-402",
+    "cc-901",
     "cloud_computing-capstone"
+  ],
+  "linux_admin": [
+    "la-101",
+    "la-102",
+    "la-201",
+    "la-202",
+    "la-301",
+    "la-302",
+    "la-401",
+    "la-402",
+    "la-901",
+    "linux_admin-capstone"
+  ],
+  "docker_containers": [
+    "dk-101",
+    "dk-102",
+    "dk-201",
+    "dk-202",
+    "dk-301",
+    "dk-302",
+    "dk-401",
+    "dk-402",
+    "dk-901",
+    "docker_containers-capstone"
+  ],
+  "kubernetes": [
+    "k8s-101",
+    "k8s-102",
+    "k8s-201",
+    "k8s-202",
+    "k8s-301",
+    "k8s-302",
+    "k8s-401",
+    "k8s-402",
+    "k8s-901",
+    "kubernetes-capstone"
   ],
   "devops": [
     "do-101",
@@ -346,6 +442,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "do-302",
     "do-401",
     "do-402",
+    "do-901",
     "devops-capstone"
   ],
   "devsecops": [
@@ -357,6 +454,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "dso-302",
     "dso-401",
     "dso-402",
+    "dso-901",
     "devsecops-capstone"
   ],
   "networking": [
@@ -368,6 +466,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "net-302",
     "net-401",
     "net-402",
+    "net-901",
     "networking-capstone"
   ],
   "appsec": [
@@ -379,6 +478,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "as-302",
     "as-401",
     "as-402",
+    "as-901",
     "appsec-capstone"
   ],
   "threat_hunting": [
@@ -390,6 +490,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "th-302",
     "th-401",
     "th-402",
+    "th-901",
     "threat_hunting-capstone"
   ],
   "malware_analysis": [
@@ -401,6 +502,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "ma-302",
     "ma-401",
     "ma-402",
+    "ma-901",
     "malware_analysis-capstone"
   ],
   "testing": [
@@ -412,6 +514,7 @@ export const LESSON_IDS: Record<string, string[]> = {
     "te-302",
     "te-401",
     "te-402",
+    "te-901",
     "testing-capstone"
   ]
 };

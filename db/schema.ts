@@ -57,6 +57,9 @@ export const userStats = pgTable("user_stats", {
   xp: integer("xp").notNull().default(0),
   mathCount: integer("math_count").notNull().default(0),
   playRuns: integer("play_runs").notNull().default(0),
+  gamesCount: integer("games_count").notNull().default(0), // v2.0 arcade wins + drills
+  drillDays: integer("drill_days").notNull().default(0), // v2.0 best drill streak
+  drillLastDate: date("drill_last_date"), // v2.0 last drill day
   streakDays: integer("streak_days").notNull().default(0),
   streakLastDate: date("streak_last_date"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

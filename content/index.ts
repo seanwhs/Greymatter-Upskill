@@ -10,6 +10,7 @@ import { SUBJECT as intro_ai } from "./intro_ai";
 import { SUBJECT as scikit_learn } from "./scikit_learn";
 import { SUBJECT as tensorflow } from "./tensorflow";
 import { DEEP_DIVES } from "./deep-dives";
+import { DEEP_DIVES_2 } from "./deep-dives-2";
 import { SUBJECT as how_the_web_works } from "./how_the_web_works";
 import { SUBJECT as command_line } from "./command_line";
 import { SUBJECT as react19 } from "./react19";
@@ -33,9 +34,15 @@ import { SUBJECT as typescript } from "./typescript";
 import { SUBJECT as genai } from "./genai";
 import { SUBJECT as prompt_engineering } from "./prompt_engineering";
 import { SUBJECT as testing } from "./testing";
+import { SUBJECT as algorithms } from "./algorithms";
+import { SUBJECT as system_design } from "./system_design";
+import { SUBJECT as docker_containers } from "./docker_containers";
+import { SUBJECT as kubernetes } from "./kubernetes";
+import { SUBJECT as linux_admin } from "./linux_admin";
+import { SUBJECT as llm_engineering } from "./llm_engineering";
 import { SUBJECT as cloud_computing } from "./cloud_computing";
 
-/** The catalog — 34 courses, grouped by learning journey. */
+/** The catalog — 40 courses, grouped by learning journey. */
 const BASE_COURSES: Subject[] = [
   // Foundations
   math_foundations,
@@ -45,9 +52,11 @@ const BASE_COURSES: Subject[] = [
   git,
   // Programming
   python_programming,
+  algorithms,
   html_css_programming,
   js_programming,
   typescript,
+  system_design,
   // Web frameworks
   react19,
   nextjs,
@@ -67,9 +76,13 @@ const BASE_COURSES: Subject[] = [
   scikit_learn,
   tensorflow,
   genai,
+  llm_engineering,
   // Cloud & security engineering
   prompt_engineering,
   cloud_computing,
+  linux_admin,
+  docker_containers,
+  kubernetes,
   devops,
   devsecops,
   networking,
@@ -79,11 +92,14 @@ const BASE_COURSES: Subject[] = [
   testing,
 ];
 
+/** Every course gets exactly one deep-dive lesson appended to its last unit. */
+const DEEP_DIVES_ALL = { ...DEEP_DIVES, ...DEEP_DIVES_2 };
+
 /** Appends each course's deep-dive lesson to its last unit. */
 export const COURSES: Subject[] = BASE_COURSES.map((c) => ({
   ...c,
   units: c.units.map((u, i) =>
-    i === c.units.length - 1 && DEEP_DIVES[c.id] ? { ...u, lessons: [...u.lessons, DEEP_DIVES[c.id]] } : u,
+    i === c.units.length - 1 && DEEP_DIVES_ALL[c.id] ? { ...u, lessons: [...u.lessons, DEEP_DIVES_ALL[c.id]] } : u,
   ),
 }));
 

@@ -37,12 +37,22 @@ two files. We write deviations down instead of hiding them.
 
 The platform grew from 9 legacy courses to a **34-course catalog** spanning version control,
 TypeScript, testing, spreadsheets, cloud, generative AI and prompt engineering. The **learning
-paths were reorganised** from a flat list into 13 goal-oriented journeys grouped into families —
+paths were reorganised** from a flat list into goal-oriented journeys grouped into families —
 foundations, building, data & AI, and securing & shipping — each with its own syllabus page,
 outcome promise and live progress. A **day/night theme** is one click away, remembering your
 choice and honouring your system preference. And the whole platform can now be **published to
 GitHub Pages** as a fully static, guest-first build — same courses, same playgrounds, same
 progress engine — alongside the full-stack Clerk + Postgres deployment.
+
+## The 2027 v2.0 pass — the Grand Arcade
+
+Six more wings opened: 🧮 **Algorithms**, 🏗️ **System Design**, 🐳 **Docker**, ☸️ **Kubernetes**,
+🐧 **Linux Administration** and 🦜 **LLM Engineering** — taking the catalog to **40 courses**,
+each now closing with an advanced **deep dive**. Practice became a habit loop: an **8-game
+arcade** and a **date-seeded Daily Drill** (the same ten questions for everyone, each day) pay
+XP through the same engine as lessons, the **⌘K palette** jumps anywhere from the keyboard,
+and a searchable **Glossary hub** collects every term on the site. The XP ladder stretched to
+nine levels ending at Singularity, with 18 badges to earn along the way.
 
 ## The stack
 

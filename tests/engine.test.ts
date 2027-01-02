@@ -65,6 +65,9 @@ describe("guest merge", () => {
     quizzes: new Set<string>(),
     mathCount: 10,
     playRuns: 0,
+    gamesCount: 4,
+    drillDays: 2,
+    drillLast: "2026-12-30",
     streakDays: 2,
   };
 
@@ -75,13 +78,18 @@ describe("guest merge", () => {
       quizzes: { "py-101:quiz": true },
       math: 4,
       playRuns: 3,
+      games: 9,
+      drill: { last: "2026-12-31", days: 4 },
       streak: { last: "2026-12-31", days: 5 },
     });
     expect(plan.lessonsToInsert).toEqual(["py-102"]);
     expect(plan.mathDelta).toBe(0);
     expect(plan.playDelta).toBe(3);
+    expect(plan.gamesDelta).toBe(5); // max(9, 4) − 4
+    expect(plan.mergedDrillDays).toBe(4);
+    expect(plan.mergedDrillLast).toBe("2026-12-31");
     expect(plan.mergedStreakDays).toBe(5);
-    expect(plan.report.xpMoved).toBe(XP.lesson + XP.quiz);
+    expect(plan.report.xpMoved).toBe(XP.lesson + XP.quiz + XP.game * 5);
   });
 
   it("merge is idempotent (fixpoint)", () => {
@@ -91,6 +99,8 @@ describe("guest merge", () => {
       quizzes: { "py-102:quiz": true },
       math: 3,
       playRuns: 2,
+      games: 6,
+      drill: { last: "2027-01-01", days: 3 },
       streak: { last: "", days: 1 },
     };
     const once = mergedTotals(server, guest);
@@ -99,6 +109,9 @@ describe("guest merge", () => {
       quizzes: new Set(["py-102:quiz"]),
       mathCount: 10,
       playRuns: 2,
+      gamesCount: 6,
+      drillDays: 3,
+      drillLast: "2027-01-01",
       streakDays: 2,
     };
     const twice = mergedTotals(mergedServer, guest);

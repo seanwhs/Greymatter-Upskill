@@ -102,11 +102,13 @@ export function DashboardClient() {
                   : " · top of the ladder 👑"}
               </p>
             </div>
-            <div className="ml-auto grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
+            <div className="ml-auto grid grid-cols-2 gap-3 text-center sm:grid-cols-3 xl:grid-cols-6">
               <Stat label="streak" value={`${summary.streak.days}d 🔥`} />
+              <Stat label="drill streak" value={`${summary.drill.days}d ⚡`} />
               <Stat label="lessons" value={String(summary.lessonCount)} />
               <Stat label="quizzes" value={String(summary.quizCount)} />
               <Stat label="math" value={String(summary.math)} />
+              <Stat label="game wins" value={String(summary.games)} />
             </div>
           </div>
         </CardContent>
@@ -118,7 +120,7 @@ export function DashboardClient() {
           <CardTitle>Badges — {earned.size}/{BADGES.length}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
             {BADGES.map(([id, name, icon, how]) => {
               const has = earned.has(id);
               return (
@@ -139,6 +141,26 @@ export function DashboardClient() {
               );
             })}
           </ul>
+        </CardContent>
+      </Card>
+
+      {/* Practice that pays: arcade + drill */}
+      <Card>
+        <CardHeader>
+          <CardTitle>🕹️ Keep the streak alive</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+          <span>
+            {summary.drill.days > 0
+              ? `Drill streak: ${summary.drill.days} day${summary.drill.days === 1 ? "" : "s"} ⚡ — keep it running.`
+              : "No drill streak yet — ten questions a day keeps forgetting away."}
+          </span>
+          <Link className="rounded-lg border border-slate-700 px-3 py-1.5 font-semibold text-slate-200 hover:border-violet-500/60 hover:text-violet-200" href="/drill">
+            Today&apos;s Drill ⚡
+          </Link>
+          <Link className="rounded-lg border border-slate-700 px-3 py-1.5 font-semibold text-slate-200 hover:border-violet-500/60 hover:text-violet-200" href="/arcade">
+            The Arcade 🕹️
+          </Link>
         </CardContent>
       </Card>
 

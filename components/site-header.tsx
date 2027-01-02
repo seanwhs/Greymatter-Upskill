@@ -7,15 +7,18 @@ import { useProgress } from "@/components/progress/progress-provider";
 import { Show, SignInButton, SignUpButton, UserMenu } from "@/components/auth/auth-shim";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { CommandPalette } from "@/components/command-palette";
 import { IS_STATIC } from "@/lib/env";
 
 const NAV: [href: string, label: string, icon: string][] = [
   ["/courses", "Courses", "📚"],
   ["/paths", "Paths", "🧭"],
+  ["/arcade", "Arcade", "🕹️"],
+  ["/drill", "Drill", "⚡"],
   ["/playground", "Playground", "🧪"],
   ["/math", "Math Gym", "➗"],
+  ["/glossary", "Glossary", "📖"],
   ["/review", "Review", "🔁"],
-  ["/search", "Search", "🔍"],
 ];
 
 function isActive(pathname: string, href: string) {
@@ -77,6 +80,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <CommandPalette />
           {storageDisabled && (
             <span className="hidden rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-300 xl:inline">
               progress can&apos;t be saved in this browser

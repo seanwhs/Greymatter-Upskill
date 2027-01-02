@@ -1,5 +1,64 @@
 # Release Notes — Greymatter Upskill
 
+## v2.0.0 — The Grand Arcade — 2027-01-02
+
+**Content — 6 new courses (34 → 40; 311 → 396 lessons; 933 → 1,188 quiz questions; 202 → 269
+code blocks; 493 → 625 glossary terms):**
+- 🧮 **Algorithms & Data Structures** — Big-O by counting, sorting/searching, graphs, DP, heaps,
+  tries and union-find, all runnable in the browser.
+- 🏗️ **System Design** — the scaling ladder, caching, queues, replication, sharding, CAP/PACELC,
+  observability, and trade-off argumentation.
+- 🐳 **Docker & Containers** — namespaces/cgroups mental model, Dockerfiles, volumes/networks,
+  multi-stage builds, image hardening, Compose, registries and digests.
+- ☸️ **Kubernetes** — reconciliation worldview, Deployments/rollouts, probes/PDBs, Services/
+  Ingress, ConfigMaps/Secrets, HPA, and the Pod-state decoder ring.
+- 🐧 **Linux System Administration** — permissions and sudo as a security model, systemd,
+  journald incident drills, disks/fstab, SSH hardening, timers, and a fresh-server baseline.
+- 🦜 **LLM Engineering** — context budgets, sampling, RAG anatomy, embeddings, eval sets,
+  structured output, agents with budgets, and production guardrails.
+
+**Deep dives everywhere:** every one of the 40 courses now closes with an advanced deep-dive
+lesson (appended from `content/deep-dives.ts` + new `deep-dives-2.ts`; 25 added). The validator
+enforces one dive per course, sharing the course's lesson prefix.
+
+**🕹️ The Arcade — eight games, one XP rule** (`/arcade`): Quiz Rush (60s streak scoring),
+True/False Blitz (3 lives), Term Duel (glossary matching, 3 rounds), Spot the Bug (click the
+buggy line), Pipeline Puzzle (order the steps), Binary Blitz (conversions/bitwise vs the clock,
+generator-verified answers), Regex Rally, and Code Tracer. Win a round at ≥60% → **+5 XP**.
+
+**⚡ The Daily Drill** (`/drill`): ten date-seeded questions — the same ten for everyone on the
+same day — with its own drill streak, idempotent once-per-day XP (server-clock authoritative for
+members), and replay-for-practice after claiming.
+
+**Engine extension (backward-compatible):** snapshot gains `games` + `drill { last, days }`;
+XP identity becomes **15L + 25C + 10Q + 3M + 5G** (smoke + vitest assert it). New migration
+`0001_games_drill.sql` adds `games_count`, `drill_days`, `drill_last_date` to `user_stats`;
+`POST /api/progress/game` handles `{kind: "game"|"drill"}`; guest merge takes max() for games
+and latest-day max for the drill streak. Existing localStorage snapshots normalise cleanly.
+
+**New levels and badges:** Oracle 🔮 (2,800 XP) and Singularity 🌌 (4,000 XP) extend the ladder;
+8 new badges — Finisher 🏁, Arcade Rookie 🕹️, Arcade Regular 🎮, Quarters Champion 👾, Daily
+Spark ⚡, Drill Sergeant 🔁, Polyglot 🌍 (lessons in 4 courses), Mastermind Online 👑.
+
+**⌘K command palette:** a global launcher (courses, all 396 lessons, paths, tools, day/night
+action) with an lazily-fetched `/gm-index.json` index (`npm run index`) — no course content in
+the client bundle; works identically on Vercel and the GitHub Pages export.
+
+**📖 Glossary hub** (`/glossary`): all 625 terms across the catalog, searchable and course-
+filterable. Header navigation gains Arcade, Drill and Glossary; home hero advertises the
+practice loop; the dashboard gained a drill-streak card and 6-stat ring row.
+
+**Learning paths — 14 now:** new **Platform Engineer** path (Linux → Docker → Kubernetes →
+DevOps → Cloud → System Design); DevOps path grows to 9 courses; Security adds Linux; ML &
+Deep-Learning Engineer adds LLM Engineering; Full Brain covers all 40 courses in dependency
+order.
+
+**Contracts:** frozen inventory re-frozen at the v2.0 counts; validator extended (deep-dive
+completeness + arcade bank rules + fence-aware H1 detection); smoke extended to 50+ checks
+(drill determinism, drill streaks, games identity, binary generator correctness — which caught
+and fixed a real 3-option bug during development); `tests/arcade.test.ts` adds 16 vitest cases.
+
+
 ## v1.1.0 — The Enrichment Pass — 2027-01-01
 
 **Content — 7 new courses (27 → 34; 255 → 311 lessons; 765 → 933 quiz questions; 131 → 202

@@ -1,6 +1,6 @@
 {
   "name": "greymatter-upskill",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Free, self-serve learning platform — Next.js re-platform of the Streamlit Greymatter Upskill",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "start": "next start",
     "validate": "tsx scripts/validate-content.ts",
     "lesson-ids": "tsx scripts/gen-lesson-ids.ts",
+    "index": "tsx scripts/gen-search-index.ts",
     "smoke": "tsx scripts/smoke.ts",
     "test": "vitest run",
     "db:migrate": "tsx scripts/migrate.ts",

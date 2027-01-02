@@ -3,6 +3,10 @@
  * validator. Fails CI/deploy on violation. Types catch accidents; this catches lies.
  */
 import { COURSES } from "../content";
+import { DEEP_DIVES } from "../content/deep-dives";
+import { DEEP_DIVES_2 } from "../content/deep-dives-2";
+import { DRILL_BANK, TRUE_FALSE_BANK } from "../content/arcade/drill-bank";
+import { PIPELINE_BANK, REGEX_BANK, SPOT_BUG_BANK, TRACER_BANK } from "../content/arcade/puzzles";
 import { subjectSchema as SubjectSchema, FROZEN_INVENTORY } from "../lib/content/schema";
 
 const problems: string[] = [];
@@ -35,8 +39,17 @@ for (const subject of COURSES) {
       if (!lesson.id.startsWith(prefix) || !/\d/.test(lesson.id)) {
         problems.push(tag(`lesson id ${lesson.id} is not prefixed/numbered`));
       }
-      if (lesson.body.includes("\n# ")) {
-        problems.push(tag(`${lesson.id}: body contains an H1 (bodies are h2-and-below)`));
+      // H1 rule, fence-aware: " # " at line start inside a ``` fence is a shell
+      // comment, not a markdown heading. Outside fences it's an H1 violation.
+      {
+        let inFence = false;
+        for (const line of lesson.body.split("\n")) {
+          if (line.trimStart().startsWith("```")) inFence = !inFence;
+          else if (!inFence && line.startsWith("# ")) {
+            problems.push(tag(`${lesson.id}: body contains an H1 (bodies are h2-and-below)`));
+            break;
+          }
+        }
       }
       if (lesson.quiz.length < 3) {
         problems.push(tag(`${lesson.id}: fewer than 3 quiz questions`));
@@ -64,7 +77,48 @@ for (const subject of COURSES) {
     }
   }
 
+  // v2.0: every course must carry exactly one deep-dive lesson (appended by
+  // content/index from DEEP_DIVES / DEEP_DIVES_2)
+  const dive = DEEP_DIVES[subject.id] ?? DEEP_DIVES_2[subject.id];
+  const prefix = subject.units[0]?.lessons[0]?.id.split("-")[0] ?? "";
+  if (!dive) {
+    problems.push(tag(`has no deep-dive lesson in DEEP_DIVES/DEEP_DIVES_2`));
+  } else if (prefix && !dive.id.startsWith(prefix + "-")) {
+    problems.push(tag(`deep dive id ${dive.id} does not share the course lesson prefix "${prefix}-"`));
+  }
+
   glossaryTerms += subject.glossary.length;
+}
+
+// 2b. arcade banks (v2.0) — the same quality bar as lesson quizzes
+const banks: [string, unknown[]][] = [
+  ["drill", DRILL_BANK],
+  ["tracer", TRACER_BANK],
+];
+for (const [name, bank] of banks) {
+  for (const [i, item] of (bank as { q: string; options: string[]; answer: number; explain: string }[]).entries()) {
+    if (item.options.length !== 4) problems.push(`arcade ${name}[${i}]: options != 4`);
+    if (item.answer < 0 || item.answer > 3) problems.push(`arcade ${name}[${i}]: answer out of range`);
+    if (item.options[item.answer] === undefined) problems.push(`arcade ${name}[${i}]: answer slot empty`);
+    if (!item.explain) problems.push(`arcade ${name}[${i}]: missing explanation`);
+  }
+}
+for (const [i, t] of TRUE_FALSE_BANK.entries()) {
+  if (typeof t.isTrue !== "boolean") problems.push(`arcade truefalse[${i}]: isTrue not boolean`);
+  if (!t.explain) problems.push(`arcade truefalse[${i}]: missing explanation`);
+}
+for (const [i, p] of SPOT_BUG_BANK.entries()) {
+  const lines = p.code.split("\n").length;
+  if (p.bugLine < 0 || p.bugLine >= lines) problems.push(`arcade spotbug[${i}]: bugLine outside snippet`);
+  if (!p.explain) problems.push(`arcade spotbug[${i}]: missing explanation`);
+}
+for (const [i, p] of PIPELINE_BANK.entries()) {
+  if (new Set(p.steps).size !== p.steps.length) problems.push(`arcade pipeline[${i}]: duplicate steps`);
+  if (p.steps.length < 4) problems.push(`arcade pipeline[${i}]: fewer than 4 steps`);
+}
+for (const [i, r] of REGEX_BANK.entries()) {
+  const options = [r.matches, r.noMatch1, r.noMatch2, r.noMatch3];
+  if (new Set(options).size !== 4) problems.push(`arcade regex[${i}]: options not distinct`);
 }
 
 // 3. frozen inventory cross-check (any drift = migration bug, docs 09 §7)

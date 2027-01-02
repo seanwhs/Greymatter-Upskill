@@ -9,7 +9,7 @@ const BASE = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replac
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/courses", "/paths", "/playground", "/math", "/resources", "/about", "/review", "/search"].map(
+  const staticPages = ["", "/courses", "/paths", "/playground", "/math", "/resources", "/about", "/review", "/search", "/arcade", "/drill", "/glossary"].map(
     (p) => ({ url: BASE + p, lastModified: new Date() }),
   );
   const pathPages = PATHS.map((p) => ({

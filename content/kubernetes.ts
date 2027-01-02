@@ -1,0 +1,157 @@
+// Hand-authored course — Kubernetes.
+import type { Subject } from "@/lib/content/schema";
+import { lesson, show, type Quiz } from "./_kit";
+
+export const SUBJECT: Subject = {
+  id: "kubernetes",
+  title: "Kubernetes",
+  icon: "☸️",
+  tagline: "Run containers like cattle: declared, self-healing, scalable.",
+  color: "#326CE5",
+  difficulty: "Intermediate",
+  duration: "≈ 10 hours",
+  description:
+    "Kubernetes is the operating system for fleets of containers: you declare what should exist, " +
+    "and controllers converge reality onto that declaration forever. This course teaches the " +
+    "reconciliation mindset through the objects you'll actually use — Pods, Deployments, Services, " +
+    "ConfigMaps, Secrets, Ingress — plus the probes, budgets and autoscaling that make a cluster " +
+    "survive real traffic and real failures.",
+  prereqs: [
+    "Docker & Containers — images and containers are the raw material",
+    "Command line comfort with YAML-adjacent tooling",
+  ],
+  outcomes: [
+    "Explain desired state, controllers and reconciliation — the k8s way of thinking",
+    "Deploy, scale, roll out and roll back workloads with Deployments",
+    "Expose workloads with Services and Ingress and understand ClusterIP/DNS",
+    "Configure apps cleanly with ConfigMaps and Secrets",
+    "Keep apps alive with liveness/readiness probes and PodDisruptionBudgets",
+    "Read cluster events and kubectl output to debug a failing rollout",
+  ],
+  path_tags: ["code"],
+  units: [
+    {
+      title: "The reconciliation worldview",
+      blurb: "Desired state, controllers, and the API object zoo — thinking like the cluster.",
+      lessons: [
+        lesson("k8s-101", "Desired State: How Kubernetes Thinks",
+          ["State the declare → reconcile loop", "Explain why controllers, not scripts, run the cluster"],
+          "## The one idea\nYou never tell Kubernetes *how* to start things. You write **what should exist** — a YAML object declaring '3 replicas of my image, port 8080, restart always' — and store it in the API server. Controllers watch that desired state and endlessly drive actual state toward it. Container dies? Recreate. Node dies? Reschedule elsewhere. That loop is **reconciliation**, and it never stops.\n\n## Why not scripts\nA script runs once and forgets; a controller holds the intent forever. Scripts drift from reality; controllers *are* reality's corrections. This is why a cluster self-heals without a human typing commands at 3am.\n\n## The object zoo, first pass\n| Object | Declares |\n|---|---|\n| Pod | one (or a few) co-located containers — the unit that actually runs |\n| Deployment | a set of identical Pods + rollout rules |\n| Service | a stable virtual IP/DNS name in front of Pods |\n| ConfigMap / Secret | configuration and credentials |\n| Ingress | HTTP routing from outside into Services |\n\nEverything else — DaemonSets, Jobs, StatefulSets — is the same pattern with different guarantees.",
+          ["YAML declares intent; controllers reconcile reality", "Self-healing falls out of the loop, not from scripts", "Pod = unit of work; Deployment = managed Pod set"],
+          ["k9s? No — install kubectl and run kubectl get all on a playground cluster (kind/minikube/k3s)"],
+          [["You change a Deployment's replicas to 5. What happens?", "A controller notices and creates 2 more Pods", "Nothing until you restart", "The API server edits containers live", "kubectl reboots the node", "Desired state updates; the ReplicaSet reconciles."], ["A Pod's container crashes. Recovery is performed by", "the controller loop recreating it", "a cron job", "the Docker daemon alone", "your monitoring script", "kubelet + controllers enforce the declared spec."], ["A Deployment's job is to manage", "a set of identical Pods and their rollout", "network routes", "TLS secrets", "node hardware", "Pods come and go; the Deployment holds intent."]],
+          show("yaml", "Your first object", "apiVersion: v1\nkind: Pod\nmetadata:\n  name: hello\nspec:\n  containers:\n    - name: web\n      image: nginx:1.25-alpine\n      ports:\n        - containerPort: 80\n# kubectl apply -f pod.yaml && kubectl get pod hello\n# delete it: kubectl delete pod hello — no controller resurrects a bare Pod", "A bare Pod is a pet — delete it and it stays dead. Deployments (next lesson) make cattle.")),
+        lesson("k8s-102", "kubectl and the API: Your Hands on the Cluster",
+          ["Drive a cluster with the apply/get/describe/logs/exec quartet", "Read events to explain what a cluster is doing"],
+          "## The quartet\n| Command | Meaning |\n|---|---|\n| `kubectl apply -f f.yaml` | declare: upsert this desired state |\n| `kubectl get pods` (+ `-w`, `-o wide`) | observe: what exists right now |\n| `kubectl describe pod X` | the story: spec, status, and **events** at the bottom |\n| `kubectl logs X [-f] [-c container]` | the container's stdout |\n\n## Events are the debug feed\nImagePullBackOff? The event says why (typo'd tag, registry auth). CrashLoopBackOff? `logs --previous` shows the dying process's last words. Almost every beginner mystery is answered by describe + logs.\n\n## Imperative vs declarative\n`kubectl run`, `scale`, `set image` work and are great for teaching — but real teams treat YAML as the source of truth in git (GitOps). The habit to build now: **change the file, apply the file**. The cluster is a renderer; git is the truth.\n\n## Namespaces\nVirtual clusters inside a cluster: dev/staging/prod isolation, per-team quotas, shorter DNS names. `kubectl -n <ns>` is the flag you'll type forever; set a default with `kubectl config set-context --current --namespace=...`.",
+          ["apply = declare, get = observe, describe = diagnose", "Events explain ImagePullBackOff/CrashLoopBackOff", "Git holds the truth; the cluster renders it"],
+          [],
+          [["A Pod is stuck ImagePullBackOff. First move?", "kubectl describe pod — read the events", "Reboot the node", "Delete the namespace", "kubectl scale --replicas=0", "Events name the real reason (tag/auth)."], ["The git-ops habit is", "edit YAML in git, then kubectl apply", "run kubectl edit and move on", "SSH to nodes and fix", "keep config in Slack", "Files are the source of truth; cluster follows."], ["kubectl logs --previous shows", "the crashed container's last output", "the previous cluster's logs", "audit logs", "etcd history", "Restarted containers keep their predecessor's logs."]],
+          show("shell", "The debugging quartet", "kubectl apply -f deploy.yaml\nkubectl get pods -w\nkubectl describe pod myapp-7f9c8d-x2vbn | tail -20   # events!\nkubectl logs myapp-7f9c8d-x2vbn --previous\nkubectl exec -it myapp-7f9c8d-x2vbn -- sh", "Run this loop against any failing Pod. describe's Events section + logs answer 90% of mysteries.")),
+      ],
+    },
+    {
+      title: "Workloads and rollouts",
+      blurb: "Deployments, ReplicaSets, probes — running software that survives contact with users.",
+      lessons: [
+        lesson("k8s-201", "Deployments: Rollouts Without Fear",
+          ["Explain ReplicaSets behind a Deployment", "Perform a rolling update and a rollback"],
+          "## The stack of intent\nDeployment → ReplicaSet → Pods. The ReplicaSet holds 'exactly N replicas of this Pod template'; the Deployment adds history: each spec change creates a **new ReplicaSet** and shifts replicas from old to new while keeping the old one around (scaled to zero).\n\n## The rolling update\n`kubectl set image deployment/myapp web=myorg/myapp:2.0` — or better, edit the YAML and apply. The rollout strategy (default RollingUpdate, maxSurge 25%, maxUnavailable 25%) starts new Pods, waits for their **readiness probes**, then retires old ones. Bad image? Pods never go Ready, the rollout stalls — and old traffic keeps flowing because the old ReplicaSet never shrank.\n\n## Rollback is one command\n`kubectl rollout undo deployment/myapp` returns the previous ReplicaSet to glory; `rollout history` lists them. This is why tags matter: rollback redeploys the *old tag* — if `latest` moved underneath you, history lies.\n\n## Cattle, not pets\nPods are ephemeral: rescheduled, renamed, deleted. Anything a Pod needs must come from outside it — config (ConfigMap), storage (PVC), identity (Service) — never from 'the box it happened to run on'.",
+          ["Deployment = rollout controller over ReplicaSets", "Readiness gates the rollout; stalled rollouts keep old traffic", "Rollback = re-activate the previous ReplicaSet"],
+          [],
+          [["A rollout stalls when", "new Pods never pass readiness", "the old Pods crash", "the API server restarts", "kubectl loses connection", "maxUnavailable keeps old Pods serving while new ones flounder."], ["kubectl rollout undo does what?", "Scales up the previous ReplicaSet", "Redeploys from latest", "Restarts all Pods in place", "Reverts the cluster version", "Deployment history is the chain of ReplicaSets."], ["Why not mount state inside a Pod's disk?", "Pods are ephemeral and rescheduled", "Disks are too slow", "YAML forbids it", "Images are read-only", "Cattle die; data must live in volumes/external services."]],
+          show("yaml", "A production-shaped Deployment", "apiVersion: apps/v1\nkind: Deployment\nmetadata: { name: myapp }\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: myapp } }\n  template:\n    metadata: { labels: { app: myapp } }\n    spec:\n      containers:\n        - name: web\n          image: myorg/myapp:1.7.0   # pinned!\n          readinessProbe:\n            httpGet: { path: /healthz, port: 8080 }\n            initialDelaySeconds: 3\n          livenessProbe:\n            httpGet: { path: /healthz, port: 8080 }\n            periodSeconds: 10\n          resources:\n            requests: { cpu: 100m, memory: 128Mi }\n            limits:   { cpu: 500m, memory: 256Mi }", "Three replicas, probes, resources, pinned tag — the minimum respectable shape for a web service.")),
+        lesson("k8s-202", "Probes and Budgets: Keeping the Lights On",
+          ["Configure liveness vs readiness correctly", "Protect availability with PDBs and graceful shutdown"],
+          "## Three probes, three jobs\n| Probe | Asks | On failure |\n|---|---|---|\n| readiness | Ready for traffic yet? | removed from Service endpoints (kept running) |\n| liveness | Deadlocked/hung? | container **restarted** |\n| startup | Still booting? | blocks the others until done (slow starters) |\n\nThe classic footguns: liveness checking a dependency (DB blip → every Pod restarts → outage amplifier), and readiness that never gates anything (unready Pods take user traffic and 500).\n\n## The boring half of reliability\n- **Graceful shutdown**: SIGTERM → stop accepting, finish in-flight (terminationGracePeriodSeconds), preStop hooks if needed.\n- **PodDisruptionBudget**: 'never drain below 2 ready replicas' — makes node upgrades respect your minimum.\n- **Requests/limits**: requests drive scheduler placement; limits cap bursting. No requests = worst-case packing and noisy neighbours.\n\n## The shape of a good app\nFast, honest readiness; liveness only for true deadlock; graceful SIGTERM; resources declared. Kubernetes can then do its job — move, drain, upgrade — without users noticing.",
+          ["Readiness gates traffic; liveness restarts; startup protects boot", "Liveness must not depend on external services", "PDB + graceful shutdown make drains invisible"],
+          [],
+          [["A Pod failing readiness is", "removed from Service endpoints, left running", "restarted immediately", "evicted from the cluster", "marked complete", "Traffic stops; the container gets time to recover."], ["Dangerous liveness probe design?", "Checking an external database", "Checking an in-process heartbeat", "periodSeconds: 10", "A /healthz endpoint", "DB blips would restart every replica — cascade failure."], ["A PodDisruptionBudget limits", "how many replicas voluntary drains may remove", "CPU usage", "image size", "namespace count", "It protects availability during node upgrades/autoscaling."]],
+          show("yaml", "Probes done right", "containers:\n  - name: api\n    image: myorg/api:2.1.0\n    startupProbe:\n      httpGet: { path: /healthz, port: 8080 }\n      failureThreshold: 30      # up to 30×5s to boot\n      periodSeconds: 5\n    readinessProbe:\n      httpGet: { path: /ready, port: 8080 }\n      periodSeconds: 5\n    livenessProbe:\n      httpGet: { path: /healthz, port: 8080 }\n      periodSeconds: 20\n    lifecycle:\n      preStop: { exec: { command: [\"sleep\", \"3\"] } }   # let LB endpoints update\n      # plus: handle SIGTERM by draining in-flight requests", "Readiness (/ready) may differ from liveness (/healthz): /ready fails when deps are down, /healthz only when the process is truly stuck.")),
+      ],
+    },
+    {
+      title: "Networking and configuration",
+      blurb: "Services, DNS, Ingress — and config/secrets that don't live in images.",
+      lessons: [
+        lesson("k8s-301", "Services and DNS: a Stable Name for Unstable Pods",
+          ["Explain why Pods need a Service in front", "Choose ClusterIP / NodePort / LoadBalancer appropriately"],
+          "## The instability problem\nPod IPs come and go with every reschedule. The **Service** gives a stable virtual IP + DNS name (`myapp.prod.svc.cluster.local`) that load-balances across current, live, ready Pod endpoints — selected by label.\n\n## The types\n| Type | Reachable from | Mechanism |\n|---|---|---|\n| ClusterIP (default) | inside the cluster | virtual IP + kube-proxy rules |\n| NodePort | any node's IP : port | opens the same port on every node |\n| LoadBalancer | the internet (cloud LB) | provisions an external balancer per Service |\n| ExternalName | cluster → outside | a DNS CNAME alias |\n\nReal edge traffic usually flows: cloud LB → Ingress controller → Services, so one L7 rule-set serves many apps instead of one expensive LB each.\n\n## Ingress in one breath\nAn L7 router: hostname/path rules → backends (`shop.example.com/api → api-svc`, `/img → img-svc`), with TLS termination via Secret-stored certs. Needs an **Ingress controller** installed (nginx-ingress, Traefik...) — the resource alone does nothing.",
+          ["Service = stable VIP + DNS over changing Pod endpoints", "ClusterIP internal; NodePort/LoadBalancer for outside", "Ingress = L7 rules; needs a controller to act"],
+          [],
+          [["A Service finds its Pods by", "label selector", "Pod name", "node IP", "namespace only", "Labels choose the endpoint set; readiness filters it."], ["Exposing each of 30 Services via LoadBalancer is wasteful because", "each provisions its own cloud LB", "NodePorts are free", "Ingress is deprecated", "ClusterIP is public", "One LB + Ingress rules serves them all."], ["An Ingress resource without an Ingress controller", "does nothing", "auto-installs nginx", "panics the API server", "creates a cloud LB anyway", "Controllers are the executor of Ingress rules."]],
+          show("yaml", "Service + Ingress pair", "apiVersion: v1\nkind: Service\nmetadata: { name: myapp }\nspec:\n  selector: { app: myapp }\n  ports: [{ port: 80, targetPort: 8080 }]\n---\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata: { name: myapp }\nspec:\n  rules:\n    - host: shop.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend: { service: { name: myapp, port: { number: 80 } } }", "Traffic: browser → cloud LB → ingress controller → rules → myapp Service → ready Pods.")),
+        lesson("k8s-302", "ConfigMaps, Secrets and the Twelve-Factor Cluster",
+          ["Inject config via env and mounted files", "Handle Secrets sanely (base64 ≠ encryption)"],
+          "## Same image, every environment\nConfiguration belongs *outside* the image. A **ConfigMap** holds non-secret settings (keys, feature flags, log levels); a **Secret** holds credentials. Both reach Pods two ways:\n- **Env vars**: `envFrom: configMapRef` — twelve-factor style, re-read on restart only.\n- **Files**: mounted as volumes — hot-reloadable for apps that watch files.\n\n## Secrets, honestly\nSecret values are base64 — **encoding, not encryption**. Real protection comes from: RBAC limiting who reads them, encryption-at-rest for etcd, and ideally an external secrets operator syncing from Vault/ cloud secret managers. Also: never `kubectl get secret -o yaml` into Slack, and don't bake them into images (that lesson transfers from Docker).\n\n## Resource requests, revisited\nRequests are the scheduler's contract: a Pod gets *at least* this much. Set requests near real usage — too low causes node overcommit and OOM evictions; too high wastes money. Limits without requests on memory is a common misshape; ask for what you use.",
+          ["Config outside images: ConfigMaps/Secrets → env or files", "base64 is encoding; RBAC + etcd encryption protect", "Requests near real usage keep the scheduler honest"],
+          [],
+          [["A Secret's base64 value is", "encoded, not encrypted", "encrypted with the cluster key", "signed", "immutable", "Anyone with read access decodes it trivially."], ["Mounted-file config beats env vars when", "the app hot-reloads file changes", "values are short", "secrets are involved", "images are small", "Env is fixed at container start; mounted files update live."], ["Requests exist to inform", "the scheduler's placement decisions", "the ingress controller", "the registry", "etcd", "Under-requesting overcommits nodes; over-requesting wastes capacity."]],
+          show("yaml", "Config the tidy way", "apiVersion: v1\nkind: ConfigMap\nmetadata: { name: appcfg }\ndata:\n  LOG_LEVEL: info\n  MAX_CONNECTIONS: \"50\"\n---\n# in the Pod spec:\nenvFrom:\n  - configMapRef: { name: appcfg }\n  - secretRef:    { name: appcreds }\n# file-style:\nvolumes:\n  - name: creds\n    secret: { secretName: appcreds }\ncontainers:\n  - name: api\n    volumeMounts: [{ name: creds, mountPath: /var/run/secrets, readOnly: true }]", "Change a ConfigMap, then restart the deployment — env-style config needs the restart; file mounts don't.")),
+      ],
+    },
+    {
+      title: "Scale and survive",
+      blurb: "HPA, requests, and reading the cluster's mind when things go wrong.",
+      lessons: [
+        lesson("k8s-401", "Autoscaling: HPA and Honest Requests",
+          ["Wire a HorizontalPodAutoscaler to real metrics", "Explain why bad requests break autoscaling"],
+          "## HPA in one line\nWatch a metric (CPU utilisation, or custom: requests/sec via Prometheus adapter); if sustained above target, raise `spec.replicas` — the normal reconcile loop does the rest.\n\n```yaml\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nspec:\n  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: myapp }\n  minReplicas: 3\n  maxReplicas: 20\n  metrics:\n    - type: Resource\n      resource: { name: cpu, target: { type: Utilization, averageUtilization: 60 } }\n```\n\n## The request dependency\nCPU utilisation is measured **against requests**. Pods with missing/absurd requests make the percentage meaningless — this is why 'set honest requests' precedes 'add autoscaling' in every checklist.\n\n## What HPA doesn't do\nIt doesn't add nodes (that's Cluster Autoscaler/Karpenter), doesn't scale *down* aggressively (stabilisation windows prevent flapping), and doesn't help if Pods can't schedule due to capacity — that's the cluster autoscaler's cue. Vertical resizing of running Pods is VPA's job; HPA and VPA on the same resource metric fight, so pick one or use VPA in recommendation mode.",
+          ["HPA scales replica count on metrics with a min/max", "Metrics are relative to requests — set them honestly", "HPA ≠ node scaling: cluster autoscaler's job"],
+          [],
+          [["HPA scales by adjusting", "spec.replicas between min and max", "container image sizes", "node counts", "CPU limits", "Horizontal = more Pod copies; the Deployment reconciles them."], ["A Pod with no CPU request breaks HPA maths because", "utilisation % has no denominator", "HPA ignores it entirely", "metrics-server crashes", "limits disappear", "Utilisation is usage ÷ request."], ["Scaling with traffic while nodes stay full is solved by", "the cluster autoscaler adding nodes", "raising HPA maxReplicas", "removing limits", "longer probes", "Pod-level and node-level scaling are different levers."]],
+          show("yaml", "HPA + honest requests", "# Deployment (fragment):\nresources:\n  requests: { cpu: 250m, memory: 256Mi }\n# HPA:\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata: { name: myapp }\nspec:\n  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: myapp }\n  minReplicas: 3\n  maxReplicas: 20\n  metrics:\n    - type: Resource\n      resource: { name: cpu, target: { type: Utilization, averageUtilization: 60 } }\n# kubectl get hpa -w while load-testing — watch REPLICAS climb", "Load test with hey/vegeta. Notice the stabilisation delay — HPA never reacts to single spikes, by design.")),
+        lesson("k8s-402", "Debugging the Cluster: Events, States and the Tree",
+          ["Map every Pod phase to its usual causes", "Debug with get → describe → logs → exec → events"],
+          "## The Pod-state decoder ring\n| State | Usual cause |\n|---|---|\n| Pending | can't schedule (no resources, taints, PVC pending) or pulling image |\n| ImagePullBackOff | wrong tag, private registry without credentials |\n| CrashLoopBackOff | app crashes at start — read logs --previous |\n| Running, not Ready | readiness failing — endpoint missing from Service |\n| OOMKilled | memory limit too low for real usage |\n| Evicted | node pressure: usually memory overcommit |\n\n## The tree of questions\n1. `get pods` — what state? 2. `describe` — events say why. 3. `logs --previous` — what did the app say before dying? 4. `exec` — poke from inside (DNS: `nslookup db`, connectivity: `wget -qO- http://svc`). 5. `get events --sort-by=.lastTimestamp` — the cluster's recent story.\n\n## The humbling truth\nMost 'cluster problems' are app problems (crash loops, wrong port, bad readiness path); most 'app problems' at 3am are config problems (a Secret typo, a missing env). The debugging quartet from lesson 102 is 90% of the job — the other 10% is knowing which namespace you're in.",
+          ["Each Pod state has a short list of usual suspects", "describe → logs --previous → exec covers most mysteries", "Wrong namespace is the classic invisible bug"],
+          [],
+          [["OOMKilled means", "the container exceeded its memory limit", "the node lost power", "the image was too big", "DNS failed", "Check limits against real usage; raise or fix the leak."], ["A Running Pod gets no traffic. Check", "readiness probe and Service selector", "liveness probe", "image tag", "etcd health", "Readiness gates Service endpoints; selector must match labels."], ["CrashLoopBackOff's first evidence source is", "logs --previous", "kubectl top", "the cloud console", "cert-manager logs", "The previous container's output shows why it died."]],
+          show("shell", "The full debug walk", "kubectl get pods -n prod\nkubectl describe pod api-5d8f9-x77qt -n prod | sed -n '/Events/,$p'\nkubectl logs api-5d8f9-x77qt -n prod --previous --tail=50\nkubectl exec -it api-5d8f9-x77qt -n prod -- sh -c 'nslookup api.prod.svc.cluster.local'\nkubectl get events -n prod --sort-by=.lastTimestamp | tail -15", "Practise this exact sequence on a deliberately broken deployment — muscle memory beats panic.")),
+      ],
+    },
+  ],
+  capstone: {
+    title: "Ship a Service onto Kubernetes Properly",
+    brief:
+      "Deploy your containerised app (Docker course capstone is ideal) onto a local cluster (kind or " +
+      "minikube) the professional way: Deployment with probes and resources, Service + Ingress, " +
+      "ConfigMap/Secret config, HPA, PDB — then break it on purpose (bad tag, failing readiness, " +
+      "OOM) and document how you diagnosed each failure with the quartet.",
+    checklist: [
+      "Deployment: pinned tag, 3 replicas, readiness+startup probes, resources with honest requests",
+      "Service + working Ingress (via kind/minikube addon), TLS optional",
+      "Config via ConfigMap + Secret (not env baked into image); no plaintext secrets in git",
+      "HPA with min 3 / max 10 wired to CPU; request-based maths verified with kubectl top",
+      "PodDisruptionBudget and graceful SIGTERM handling demonstrated",
+      "Chaos appendix: 3 deliberate failures (bad tag, readiness 404, low memory limit) and the exact commands that diagnosed each",
+    ],
+  },
+  glossary: [
+    ["Pod", "The smallest deployable unit — one or more co-located containers sharing network/storage."],
+    ["Deployment", "Manages replica sets of Pods with declarative rollouts and rollback."],
+    ["ReplicaSet", "Enforces 'exactly N replicas of this Pod template'."],
+    ["Reconciliation", "The controller loop driving actual state toward declared state."],
+    ["Service", "Stable virtual IP/DNS fronting a set of Pods selected by label."],
+    ["ClusterIP", "Service type reachable only inside the cluster."],
+    ["NodePort", "Service type opening a port on every node's IP."],
+    ["Ingress", "L7 routing rules (host/path → Service); needs a controller to act."],
+    ["Ingress controller", "The actual L7 proxy (nginx/Traefik) executing Ingress rules."],
+    ["ConfigMap", "Non-secret configuration injected as env or files."],
+    ["Secret", "Credential object — base64-encoded, protected by RBAC and etcd encryption."],
+    ["Readiness probe", "Gate for Service traffic; failure removes Pod from endpoints."],
+    ["Liveness probe", "Deadlock detector; failure restarts the container."],
+    ["Startup probe", "Boot-time grace before other probes begin."],
+    ["Resource request", "The minimum CPU/memory the scheduler reserves for a Pod."],
+    ["Limit", "The maximum a container may burst to; memory over-limit = OOMKilled."],
+    ["HPA", "HorizontalPodAutoscaler — scales replica count on metrics."],
+    ["PodDisruptionBudget", "Minimum ready replicas during voluntary drains."],
+    ["Taint/Toleration", "Node 'keep off unless invited' marking and the Pod's invitation."],
+    ["Namespace", "A virtual cluster scope for objects, quotas and RBAC."],
+    ["Rolling update", "Replace old Pods with new ones gradually, gated on readiness."],
+    ["OOMKilled", "Container terminated for exceeding its memory limit."],
+    ["GitOps", "Git as the source of truth; the cluster reconciles from it."],
+  ],
+  cheatsheet:
+    "## Objects\nPod (runs) · Deployment (manages Pod sets + rollouts) · Service (stable VIP/DNS) · Ingress (L7 rules) · ConfigMap/Secret (config) · HPA (autoscale) · PDB (drain protection)\n\n## kubectl quartet\napply -f · get (-w, -o wide) · describe (→ Events!) · logs --previous | exec -it\nrollout status/undo/history · top pods · get events --sort-by=.lastTimestamp\n\n## Rollout\nedit YAML → apply → rollout status · undo re-activates previous ReplicaSet · readiness gates each wave\n\n## Probes\nreadiness = traffic gate · liveness = restart on true deadlock · startup = boot grace\nnever liveness-check external deps · preStop sleep 3 for LB updates\n\n## Config\nConfigMap/Secret → envFrom (restart to apply) or volume mounts (live) · base64 ≠ encryption\n\n## Resources\nrequests = scheduler truth (keep honest) · limits = burst cap (memory breach = OOMKilled)\nHPA targets utilisation vs request — garbage requests, garbage autoscaling\n\n## Debug decoder\nPending → resources/PVC · ImagePullBackOff → tag/auth · CrashLoopBackOff → logs --previous\nRunning-not-Ready → readiness path/selector · OOMKilled → raise limits/fix leak · Evicted → node pressure\n\n## Golden rules\npinned tags · 3 replicas · probes on every service · config outside images · git is the truth.",
+};

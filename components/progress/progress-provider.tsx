@@ -5,8 +5,10 @@ import { useAuthState } from "@/components/auth/auth-shim";
 
 import { LESSON_IDS } from "@/content/lesson-ids";
 import {
+  addGames,
   addMath,
   addPlayRun,
+  completeDailyDrill,
   completeLesson,
   completeQuiz,
   emptySnapshot,
@@ -40,6 +42,8 @@ type ProgressContextValue = {
   completeLesson: (lessonId: string) => Promise<number>;
   completeQuiz: (quizId: string) => Promise<number>;
   addMath: (n: number) => Promise<number>;
+  addGames: (wins: number) => Promise<number>;
+  completeDailyDrill: () => Promise<number>;
   addPlayRun: () => Promise<void>;
   refresh: () => Promise<void>;
   offerMerge: () => void;
@@ -89,6 +93,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
             snap.streak = { last: "", days: data.streak.days };
             snap.math = data.math;
             snap.playRuns = data.playRuns;
+            snap.games = data.games ?? 0;
+            snap.drill = data.drill ?? { last: "", days: 0 };
             setSnapshot(snap);
           }
           setReady(true);
@@ -181,6 +187,46 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     [snapshot, apply, signedIn],
   );
 
+  const addGamesFn = React.useCallback(
+    async (wins: number) => {
+      const before = snapshot.xp;
+      const next = addGames(snapshot, wins);
+      apply(next);
+      const optimistic = next.xp - before;
+      if (!signedIn) return optimistic;
+      const res = await fetch("/api/progress/game", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "game", wins }),
+      });
+      if (!res.ok) return optimistic;
+      const { xpAwarded } = (await res.json()) as { xpAwarded: number };
+      if (xpAwarded !== optimistic) {
+        setSnapshot((s) => ({ ...s, xp: s.xp + (xpAwarded - optimistic) }));
+      }
+      return xpAwarded;
+    },
+    [snapshot, apply, signedIn],
+  );
+
+  const completeDailyDrillFn = React.useCallback(async () => {
+    const next = completeDailyDrill(snapshot);
+    const changed = next.drill.last !== snapshot.drill.last;
+    apply(next);
+    if (!signedIn || !changed) return next.xp - snapshot.xp;
+    const res = await fetch("/api/progress/game", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "drill" }),
+    });
+    if (!res.ok) return next.xp - snapshot.xp;
+    const { xpAwarded } = (await res.json()) as { xpAwarded: number };
+    if (xpAwarded !== next.xp - snapshot.xp) {
+      setSnapshot((s) => ({ ...s, xp: s.xp + (xpAwarded - (next.xp - snapshot.xp)) }));
+    }
+    return xpAwarded;
+  }, [snapshot, apply, signedIn]);
+
   const addPlayRunFn = React.useCallback(async () => {
     const next = addPlayRun(snapshot);
     apply(next);
@@ -194,7 +240,15 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/progress/summary", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as Summary;
-        setSnapshot((s) => ({ ...s, xp: data.xp, streak: data.streak, math: data.math, playRuns: data.playRuns }));
+        setSnapshot((s) => ({
+          ...s,
+          xp: data.xp,
+          streak: data.streak,
+          math: data.math,
+          playRuns: data.playRuns,
+          games: data.games ?? s.games,
+          drill: data.drill ?? s.drill,
+        }));
       }
     } else {
       const ls = loadGuestSnapshot();
@@ -237,6 +291,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     completeLesson: completeLessonFn,
     completeQuiz: completeQuizFn,
     addMath: addMathFn,
+    addGames: addGamesFn,
+    completeDailyDrill: completeDailyDrillFn,
     addPlayRun: addPlayRunFn,
     refresh,
     offerMerge: () => setMergeState({ kind: "offer", lessonCount: Object.keys(snapshot.completed).length }),
